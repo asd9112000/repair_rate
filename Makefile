@@ -5,7 +5,7 @@
 .PHONY:  all simulators tools clean
 .PHONY:  gen_fault fault_generator_b fault_generator_rand_b
 .PHONY:  organize_fault organize_fault_b
-.PHONY:  basic_pe_b basic_pe_r bist_overlap_timing_b t1_date_latency_experiment_b
+.PHONY:  basic_pe_b basic_pe_r bist_overlap_timing_b t1_date_latency_experiment_b bist_schedule_lpost_sensitivity_b
 .PHONY:  rdr_b rdr_r
 .PHONY:  sl_r sl_b
 .PHONY:  sl_sram_r sl_sram_b
@@ -41,7 +41,7 @@ OBJS = $(patsubst $(SRCDIR)/%.cpp,$(OBJDIR)/%.o,$(SRCS))
 APP_SRCS = basicPEarray.cpp RedundantRate.cpp SharedLine.cpp SharedLine_3way.cpp \
 	SharedLine_SRAM.cpp DynamicSpareSharing.cpp \
 	DynamicSpareSharing_SRAM_RECAM.cpp HierarchicalRECAM.cpp ValidateRemap.cpp \
-	BistOverlapTiming.cpp T1DateLatencyExperiment.cpp
+	BistOverlapTiming.cpp T1DateLatencyExperiment.cpp BistScheduleLpostSensitivity.cpp
 APP_OBJS = $(patsubst %.cpp,$(APP_OBJDIR)/%.o,$(APP_SRCS))
 TEST_SRCS = tests/recam_cam_overflow_test.cpp \
 	tests/recam_paper_faithful_test.cpp tests/remap_validator_test.cpp \
@@ -90,6 +90,7 @@ HIERARCHICAL_RECAM_TARGET = $(BINDIR)/HierarchicalRECAM
 REMAP_VALIDATOR_TARGET = $(BINDIR)/validate_remap
 BIST_OVERLAP_TIMING_TARGET = $(BINDIR)/BistOverlapTiming
 T1_DATE_LATENCY_EXPERIMENT_TARGET = $(BINDIR)/T1DateLatencyExperiment
+BIST_SCHEDULE_LPOST_SENSITIVITY_TARGET = $(BINDIR)/BistScheduleLpostSensitivity
 FAULT_GENERATOR_TARGET = $(BINDIR)/fault_generator
 FAULT_GENERATOR_RAND_TARGET = $(BINDIR)/fault_generator_rand_amount
 FAULT_ORGANIZER_TARGET = $(BINDIR)/fault_organizer
@@ -144,6 +145,9 @@ $(BIST_OVERLAP_TIMING_TARGET): $(APP_OBJDIR)/BistOverlapTiming.o $(OBJS) | $(BIN
 	$(CXX) $(WARNINGS) $(CXXFLAGS) $(OPTFLAGS) $^ -o $@
 
 $(T1_DATE_LATENCY_EXPERIMENT_TARGET): $(APP_OBJDIR)/T1DateLatencyExperiment.o $(OBJS) | $(BINDIR)
+	$(CXX) $(WARNINGS) $(CXXFLAGS) $(OPTFLAGS) $^ -o $@
+
+$(BIST_SCHEDULE_LPOST_SENSITIVITY_TARGET): $(APP_OBJDIR)/BistScheduleLpostSensitivity.o $(OBJS) | $(BINDIR)
 	$(CXX) $(WARNINGS) $(CXXFLAGS) $(OPTFLAGS) $^ -o $@
 
 $(OBJDIR) $(APP_OBJDIR) $(TEST_OBJDIR) $(BINDIR) $(TESTDIR):
@@ -223,6 +227,8 @@ validate_remap_b: $(REMAP_VALIDATOR_TARGET)
 bist_overlap_timing_b: $(BIST_OVERLAP_TIMING_TARGET)
 
 t1_date_latency_experiment_b: $(T1_DATE_LATENCY_EXPERIMENT_TARGET)
+
+bist_schedule_lpost_sensitivity_b: $(BIST_SCHEDULE_LPOST_SENSITIVITY_TARGET)
 
 fault_generator_b: $(FAULT_GENERATOR_TARGET)
 
