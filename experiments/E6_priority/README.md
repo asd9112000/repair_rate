@@ -2,11 +2,18 @@
 
 ## Status and scope
 
-**IMPORTED_UNVALIDATED.** E6 is a simulator-only, group-level N2 G2X2
-directional experiment; it is not production RTL, synthesis evidence, or a
-cross-family repair-rate comparison. Its frozen configuration is `RS=CS=2`,
-shared `m=1`, and `maxGroupBorrowedSpares=3`. The baseline priority is
-`R,L,RB,B`; the alternative is `R,RB,L,B`.
+**Overall E6 status: IMPORTED_UNVALIDATED.** E6 is a simulator-only,
+group-level N2 G2X2 directional experiment; it is not production RTL,
+synthesis evidence, or a cross-family repair-rate comparison. Its frozen
+configuration is `RS=CS=2`, shared `m=1`, and
+`maxGroupBorrowedSpares=3`. The baseline priority is `R,L,RB,B`; the
+alternative is `R,RB,L,B`.
+
+**Specific completed gate: `G5_P2_COMPATIBLE_1K=PASS`.** The delivery
+snapshot reproduced the four documented P2-compatible 1k paired tuples
+(F8/F12/F16/F20) with seed `20261001`. This narrow result does not validate
+10k/100k scope, RTL, synthesis, or any cross-family comparison. See
+[`E6_G5_P2_1K.md`](../../docs/validation/E6_G5_P2_1K.md).
 
 ## Imported material
 
@@ -35,10 +42,13 @@ independently record execution-time hashes for every closure dependency.
 
 Historical H2.6 records report hash-verified source inventory, include-closure
 inspection, a dry-Make review, portable-runner static checks, and no staging
-symlinks. Those are static or dry-run evidence only. This delivery phase
-rechecked all imported source/evidence size, SHA256, and mode values, but did
-not run `make`, compile, link, simulate, or execute G5 replay.
+symlinks. Those are static or dry-run evidence only. The specific G5 P2
+1k replay subsequently verified the 78-row source inventory, built
+`priority_streaming_b` from this delivery tree, and compared the four
+completed outputs with delivery-local expected evidence. Its exact scope and
+limitations are in [`E6_G5_P2_1K.md`](../../docs/validation/E6_G5_P2_1K.md).
 
-Tool and library versions for a future replay are `TO_BE_VERIFIED`. A future
-G5 plan must identify the exact commands, environment, runtime inputs, and
-output root before it can claim validation.
+Toolchain details recorded for the P2-compatible replay do not automatically
+cover future configurations. Any future replay must identify its exact
+commands, environment, runtime inputs, output root, and scope before it can
+claim validation.
