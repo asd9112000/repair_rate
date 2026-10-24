@@ -2,7 +2,7 @@
 
 ## Scope and boundary
 
-This delivery-local E0 package preserves the frozen group-level six-case static 1k raw corpus, its historical expected analysis/plot evidence, and the source closure required for a later G2 postprocess/plot reproduction. It is not device-level hierarchical evidence and must not be interpreted as device-wide CAM-reuse results. No E0 workflow has been executed from this delivery tree by this import.
+This delivery-local E0 package preserves the frozen group-level six-case static 1k raw corpus, its historical expected analysis/plot evidence, and the source closure required for a later G2 postprocess/plot reproduction. It is not device-level hierarchical evidence and must not be interpreted as device-wide CAM-reuse results. The import itself did not execute E0. Phase 5 subsequently recorded a delivery-local G2 run with strict status **FAIL**; see [the validation record](../../docs/validation/E0_G2_1K.md). The result is not a device-level hierarchical claim.
 
 ## Local inputs
 
@@ -11,7 +11,7 @@ This delivery-local E0 package preserves the frozen group-level six-case static 
 - Expected evidence: `experiments/E0/sixcase_static/expected/` (51 CSV, 3 JSON, 366 figures).
 - Package requirements: `requirements-plot.txt` records minimum pandas, matplotlib, and seaborn versions. Historical exact interpreter/package versions were not captured; capture them before G2.
 
-## Future G2 command — not run by this import
+## Documented G2 command
 
 Choose a new, non-existing runtime root outside Git, then run from the delivery root:
 
