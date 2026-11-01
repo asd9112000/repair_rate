@@ -2,7 +2,7 @@
 
 ## Scope and boundary
 
-This delivery-local E0 package preserves the frozen group-level six-case static 1k raw corpus, its historical expected analysis/plot evidence, and the source closure required for a later G2 postprocess/plot reproduction. It is not device-level hierarchical evidence and must not be interpreted as device-wide CAM-reuse results. The import itself did not execute E0. Phase 5 subsequently recorded a delivery-local G2 run with strict status **FAIL**; see [the validation record](../../docs/validation/E0_G2_1K.md). The result is not a device-level hierarchical claim.
+This delivery-local E0 package preserves the frozen group-level six-case static 1k raw corpus, its historical expected analysis/plot evidence, and the source closure required for a later G2 postprocess/plot reproduction. It is not device-level hierarchical evidence and must not be interpreted as device-wide CAM-reuse results. The import itself did not execute E0. Phase 5 subsequently recorded a delivery-local strict byte-exact **FAIL**; Phase 5.5 records a separately scoped provenance-aware **PASS**. See the [strict record](../../docs/validation/E0_G2_1K.md) and [provenance-aware record](../../docs/validation/E0_G2_1K_PROVENANCE_AWARE.md). Neither result is a device-level hierarchical claim.
 
 ## Local inputs
 
@@ -31,6 +31,6 @@ The explicit input root is required because the historical default uses `tmp/dat
 
 ## Comparison rules
 
-The harness performs byte-exact comparison for each expected CSV/JSON file, matching the H1.5 expected-output freeze. It separately checks the expected figure path inventory. It deliberately reports image/PDF/SVG byte equality as `NOT_COMPARED`: renderer versions and metadata can vary. The exact CSV/JSON files are the defensible plotted-data oracle. Any table mismatch is a `FAIL`; no unrecorded numerical tolerance is invented.
+The harness performs byte-exact comparison for each expected CSV/JSON file, matching the H1.5 expected-output freeze. It separately checks the expected figure path inventory. It deliberately reports image/PDF/SVG byte equality as `NOT_COMPARED`: renderer versions and metadata can vary. The exact CSV/JSON files are the defensible plotted-data oracle. Any table mismatch is a `FAIL`; no unrecorded numerical tolerance is invented. The comparator defaults to strict byte-exact acceptance. Its explicit `--acceptance-mode path-normalized` separately permits only verified JSON `input_root` and CSV `source_sidecar` provenance mappings; it still reports the strict result and rejects all other differences.
 
 The generated root has `sixcase_static/n2|n3|n4|figures`; the expected root stores the corresponding `n2|n3|n4|figures` paths directly. The harness maps these roots by relative path. It never reads an old worktree or an audit directory.
