@@ -5,3 +5,7 @@ A future authorized validation may cover only RECAM_N2, G2X2 RC EARLY CA-LIVE, a
 Before any execution, capture and verify: Synopsys DC W-2024.09-SP2 availability, TSMC018 `slow.db` identity/access, slow operating condition, `tsmc18_wl10`, NAND2X1 area 9.979200 um², repository-relative EDA configuration, and an approved parser/comparison contract for Cell Area, GE, critical path/slack, Design WNS, and TNS.
 
 The source SHA checks are exact. A run without matching technology identity is a later rerun, not historical reproduction. No runner is created or tested by this import.
+
+## Phase 8 bounded dry-run tooling
+
+A delivery-local dry-run runner and parser now exist at `scripts/run_tier_a_dc.py` and `scripts/tier_a_ppa.py`; the reviewed case map is `config/tier_a_cases.json`. See `RUNNER.md` for commands and limitations. `--execute` is disabled, so this tooling does not change the synthesis, PPA reproduction, Tier B, or Tier C validation status.

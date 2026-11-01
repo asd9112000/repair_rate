@@ -8,7 +8,7 @@ E0--E5 contain no imported experiment material.
 | Unit | Frozen scope | Status |
 | --- | --- | --- |
 | E0 | Six-case static raw / analysis / plotting | PLANNED |
-| E1 | N2 matched 6+1 hardware | IMPORTED_UNVALIDATED; Tier-A 20 ns content-verified evidence only |
+| E1 | N2 matched 6+1 hardware | IMPORTED_UNVALIDATED; Tier-A 20 ns content-verified evidence with dry-run-only runner/parser |
 | E2 | Hardware-optimization ablation / RQ4 | PLANNED |
 | E3 | N3 pipeline-depth | PLANNED |
 | E4 | Latency | PLANNED |
