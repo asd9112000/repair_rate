@@ -8,4 +8,4 @@ The source SHA checks are exact. A run without matching technology identity is a
 
 ## Phase 8 bounded dry-run tooling
 
-A delivery-local dry-run runner and parser now exist at `scripts/run_tier_a_dc.py` and `scripts/tier_a_ppa.py`; the reviewed case map is `config/tier_a_cases.json`. See `RUNNER.md` for commands and limitations. `--execute` is disabled, so this tooling does not change the synthesis, PPA reproduction, Tier B, or Tier C validation status.
+A delivery-local dry-run runner and parser now exist at `scripts/run_tier_a_dc.py` and `scripts/tier_a_ppa.py`; the reviewed case map is `config/tier_a_cases.json`. See `RUNNER.md` for commands and limitations. The controlled `--execute` path requires an explicit expected candidate-library SHA-256 and only the fixed approved wrapper; it still does not itself establish PPA reproduction, Tier B, or Tier C validation status.
