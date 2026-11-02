@@ -19,9 +19,14 @@ E3 retains versioned P0/P5/P6/P7 N3 pipeline-depth source snapshots, the hash-ve
 The repository-relative functional runner verifies a selected P0/P5/P6/P7
 source closure and the fixed-mask hash before writing a case-local build plan.
 Its controlled `--execute` path accepts only fixed repository-defined command
-vectors and runtime-local outputs. It is `DOCUMENTED_EXECUTION_NOT_YET_RUN`:
-no functional build or simulation has run. See
+vectors and runtime-local outputs. No successful functional build or simulation
+has completed. See
 [functional runner](workflow/functional/RUNNER.md).
+
+The first controlled current-environment attempt is recorded as `FAIL`: the
+installed Verilator 4.028 rejected the runner's fixed `--binary` producer
+argument before generated output or simulation. See the
+[Phase 22 validation record](validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md).
 
 ## Execution and comparison boundary
 

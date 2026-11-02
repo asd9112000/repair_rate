@@ -59,9 +59,8 @@ producer, hashed inputs, planned case-local output location, consumers, and the
 validation that a future execution phase must complete. It neither creates a
 header during dry-run nor substitutes a historical generated file.
 
-Current status is `DOCUMENTED_EXECUTION_NOT_YET_RUN`. A future actual execution
-requires a qualified Verilator installation and its C++17 compiler, validation
-of generated model/header names and functional output, and confirmation of the
-external runtime layout. No functional build or simulation has run. P0/P5
-comparison is still `NOT_COMPARED`; P6/P7 parser/comparison remains
-unimplemented.
+Phase 22 recorded the first controlled attempt as `FAIL`: Verilator 4.028
+rejected the fixed `--binary` producer argument before a build product or
+simulation existed. A separately authorized compatibility review is required
+before a new execution root is attempted. P0/P5 comparison is still
+`NOT_COMPARED`; P6/P7 parser/comparison remains unimplemented.
