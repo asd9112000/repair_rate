@@ -45,11 +45,23 @@ python3 experiments/E3_n3_pipeline/workflow/functional/e3_functional_runner.py \
 ```
 
 The runner accepts no compiler, Verilator, include-path, shell, or old-worktree
-override. Before dispatching its two fixed `shell=False` argument vectors, it
+override. Before dispatching its three fixed `shell=False` argument vectors, it
 writes the source hashes, C++ input hashes, fixed-mask identity, generated-header
 contract, and exact command vectors into the new runtime directory. It stages
 the fixed mask only under that directory. P0, P5, P6, and P7 are the complete
 supported scope.
+
+## Verilator 4.028-compatible producer contract
+
+Phase 22 showed that `--binary` is rejected by the installed Verilator 4.028
+option parser before RTL elaboration. The controlled producer instead uses
+three repository-defined `shell=False` argument vectors: `verilator --cc --sv`
+with `--Mdir`, verified RTL, `--exe` C++ harness inputs, and `-CFLAGS`; then
+`/usr/bin/make -s -C <runtime-Mdir> -f V<top>.mk`; then the generated runtime
+binary with the approved `1000` argument. The generated headers, Makefile,
+objects, and executable remain below
+`<case>/generated_headers/verilator`; the binary runs from the case-local
+fixed-mask staging cwd.
 
 ## Generated-header and future execution policy
 
@@ -59,8 +71,9 @@ producer, hashed inputs, planned case-local output location, consumers, and the
 validation that a future execution phase must complete. It neither creates a
 header during dry-run nor substitutes a historical generated file.
 
-Phase 22 recorded the first controlled attempt as `FAIL`: Verilator 4.028
-rejected the fixed `--binary` producer argument before a build product or
-simulation existed. A separately authorized compatibility review is required
+Current status is `DOCUMENTED_EXECUTION_NOT_YET_RERUN`. Phase 22 recorded the
+first controlled attempt as `FAIL`: Verilator 4.028 rejected `--binary` before
+a build product or simulation existed. The compatible contract is documented
+and fake-subprocess tested only; a separately authorized phase is required
 before a new execution root is attempted. P0/P5 comparison is still
 `NOT_COMPARED`; P6/P7 parser/comparison remains unimplemented.

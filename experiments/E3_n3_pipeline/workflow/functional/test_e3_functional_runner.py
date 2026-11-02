@@ -49,6 +49,17 @@ class E3FunctionalRunnerTests(unittest.TestCase):
                 self.assertTrue(all(under_path["delivery_path"].startswith(str(RUNNER.E3_ROOT))
                                     for under_path in plan["functional_cpp_inputs"]))
                 self.assertTrue(RUNNER.under(Path(plan["generated_header_contract"]["expected_output_root"]), output))
+                commands = plan["expected_build_command_sequence"]
+                producer = commands[0]["argv"]
+                required = ["--cc", "--sv", "--top-module", "--Mdir", "--exe", "-CFLAGS"]
+                self.assertEqual(producer[0], "verilator")
+                self.assertNotIn("--binary", producer)
+                self.assertEqual([producer.index(option) for option in required],
+                                 sorted(producer.index(option) for option in required))
+                self.assertEqual(commands[1]["argv"][0], "/usr/bin/make")
+                self.assertEqual(commands[1]["argv"][-1], "Vrecam_dss_n3_rc_group_live_state_top.mk")
+                self.assertTrue(RUNNER.under(Path(commands[1]["argv"][3]), output))
+                self.assertEqual(commands[2]["argv"][0], str(output / "generated_headers/verilator/Vrecam_dss_n3_rc_group_live_state_top"))
 
     def test_dry_run_never_invokes_build_command(self) -> None:
         plan, output = self.request("P6")
@@ -68,8 +79,9 @@ class E3FunctionalRunnerTests(unittest.TestCase):
 
         with patch.object(RUNNER.subprocess, "run", side_effect=fake_run):
             RUNNER.execute_plan(plan, str(output))
-        self.assertEqual(len(calls), 2)
+        self.assertEqual(len(calls), 3)
         self.assertEqual(calls[0][0], plan["expected_build_command_sequence"][0]["argv"])
+        self.assertEqual(calls[1][0], plan["expected_build_command_sequence"][1]["argv"])
         self.assertTrue(all(isinstance(argv, list) for argv, _ in calls))
         self.assertTrue(all(kwargs["shell"] is False and kwargs["check"] is True for _, kwargs in calls))
         self.assertEqual(json.loads((output / "PRE_BUILD_EVIDENCE.json").read_text())["snapshot"], "P7")
@@ -108,6 +120,11 @@ class E3FunctionalRunnerTests(unittest.TestCase):
                                    "--expected-fixed-mask-sha256", MASK_HASH,
                                    "--output-root", str(RUNNER.APPROVED_RUNTIME_ROOT / "override"),
                                    "--dry-run", "--verilator", "/tmp/not-approved"])
+            with self.assertRaises(SystemExit):
+                RUNNER.parse_args(["--snapshot", "P0", "--fixed-mask", str(MASK),
+                                   "--expected-fixed-mask-sha256", MASK_HASH,
+                                   "--output-root", str(RUNNER.APPROVED_RUNTIME_ROOT / "make-override"),
+                                   "--dry-run", "--make", "/tmp/not-approved"])
 
 
 if __name__ == "__main__":

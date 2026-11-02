@@ -1,14 +1,22 @@
 {
-  "schema": "DATE2026_E3_FUNCTIONAL_RUNNER_V1",
+  "schema": "DATE2026_E3_FUNCTIONAL_RUNNER_V2",
   "fixed_mask": {
     "repository_relative_path": "experiments/E3_n3_pipeline/shared_data/N3_RC_GROUP_FIXED_MASK_EQUIVALENCE.csv",
     "sha256": "82015c82a1b6053b027c28cd7ccea108f2934ffbaeb9ded1cd4d79ba48a32d61",
     "direct_retained_consumer_count": 24
   },
+  "functional_producer": {
+    "verilator_executable": "verilator",
+    "verilator_mode_arguments": ["--cc", "--sv"],
+    "make_executable": "/usr/bin/make",
+    "make_arguments": ["-s"],
+    "fixed_compile_flags": ["-std=c++17", "-Wall", "-Wextra"],
+    "run_arguments": ["1000"]
+  },
   "snapshots": {
-    "P0": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P0/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "c56e0d6", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
-    "P5": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P5/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "f08a536", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
-    "P6": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P6/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "89c7114", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
-    "P7": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P7/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "a581d09", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]}
+    "P0": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P0/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "c56e0d6", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_include_directory": "tb/n3_continuous_analysis", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
+    "P5": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P5/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "f08a536", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_include_directory": "tb/n3_continuous_analysis", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
+    "P6": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P6/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "89c7114", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_include_directory": "tb/n3_continuous_analysis", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]},
+    "P7": {"source_manifest": "experiments/E3_n3_pipeline/snapshots/P7/provenance/SOURCE_SHA256.csv", "top_module": "recam_dss_n3_rc_group_live_state_top", "source_commit": "a581d09", "functional_testbench": "tb/n3_continuous_analysis/tb_n3_rc_group_full_top.cpp", "cpp_include_directory": "tb/n3_continuous_analysis", "cpp_support_sources": ["tb/n3_continuous_analysis/n3_rc_analyzer_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_group_selector_oracle.cpp", "tb/n3_continuous_analysis/n3_rc_reconstruction_oracle.cpp"]}
   }
 }

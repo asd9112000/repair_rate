@@ -28,6 +28,11 @@ installed Verilator 4.028 rejected the runner's fixed `--binary` producer
 argument before generated output or simulation. See the
 [Phase 22 validation record](validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md).
 
+The runner now documents the Verilator-4.028-compatible `--cc --sv --exe`
+producer plus runtime-local generated Makefile contract. Its status is
+`DOCUMENTED_EXECUTION_NOT_YET_RERUN`; no new execution was performed by this
+compatibility patch.
+
 ## Execution and comparison boundary
 
 The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RUN`; no

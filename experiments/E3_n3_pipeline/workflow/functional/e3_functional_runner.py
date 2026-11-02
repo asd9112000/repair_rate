@@ -144,11 +144,21 @@ def build_plan(snapshot: str, fixed_mask: str, expected_mask_sha256: str,
     mask_staging = runtime_root / MASK_STAGING_RELATIVE
     rtl_paths = [entry["delivery_path"] for entry in closure]
     cpp_paths = [entry["delivery_path"] for entry in functional_inputs]
+    producer = config["functional_producer"]
+    snapshot_root = E3_ROOT / "snapshots" / snapshot
+    include_directory = (snapshot_root / case["cpp_include_directory"]).resolve()
+    if not include_directory.is_dir() or not under(include_directory, snapshot_root):
+        raise ContractError(f"missing approved C++ include directory: {include_directory}")
+    compile_flags = " ".join([f"-I{include_directory}", *producer["fixed_compile_flags"]])
+    makefile_name = f"V{case['top_module']}.mk"
     verilator_argv = [
-        "verilator", "--binary", "--Mdir", str(generated_root), "--top-module",
-        case["top_module"], "--CFLAGS", "-std=c++17", *rtl_paths, *cpp_paths,
+        producer["verilator_executable"], *producer["verilator_mode_arguments"], "--top-module",
+        case["top_module"], "--Mdir", str(generated_root), *rtl_paths, "--exe", *cpp_paths,
+        "-CFLAGS", compile_flags,
     ]
     binary_path = generated_root / f"V{case['top_module']}"
+    make_argv = [producer["make_executable"], *producer["make_arguments"], "-C",
+                 str(generated_root), "-f", makefile_name]
     return {
         "schema": "DATE2026_E3_FUNCTIONAL_EXECUTION_PLAN_V2",
         "mode": "CONTROLLED_EXECUTION_READY", "snapshot": snapshot,
@@ -161,9 +171,10 @@ def build_plan(snapshot: str, fixed_mask: str, expected_mask_sha256: str,
         "generated_header_contract": {
             "status": "GENERATED_BUILD_OUTPUT_NOT_CREATED",
             "retained_input": False,
-            "producer": "controlled repository-defined Verilator --binary argv",
+            "producer": "controlled repository-defined Verilator --cc --sv --exe argv",
             "producer_inputs": closure + functional_inputs,
             "expected_output_root": str(generated_root),
+            "generated_makefile": str(generated_root / makefile_name),
             "expected_headers": [f"V{case['top_module']}.h"],
             "consumer_source_files": consumers,
             "validation_required": "A later execution phase must verify generated model/header names, C++ build result, and functional output before any result claim."
@@ -174,13 +185,15 @@ def build_plan(snapshot: str, fixed_mask: str, expected_mask_sha256: str,
             "An empty case-local runtime output directory under the approved runtime root.",
             "No historical worktree path, EDA library, generated artifact, tool override, or shell override may be used as an input."
         ],
-        "expected_runtime_outputs": [str(generated_root), str(mask_staging), str(binary_path),
+        "expected_runtime_outputs": [str(generated_root), str(generated_root / makefile_name), str(mask_staging), str(binary_path),
                                      str(runtime_root / "EXECUTION_DISPATCH.json")],
         "expected_build_command_sequence": [
             {"status": "NOT_EXECUTED", "tool": "verilator", "cwd": str(runtime_root / "input_staging"),
              "argv": verilator_argv},
+            {"status": "NOT_EXECUTED", "tool": "generated_makefile", "cwd": str(runtime_root / "input_staging"),
+             "argv": make_argv},
             {"status": "NOT_EXECUTED", "tool": "simulation_binary", "cwd": str(runtime_root / "input_staging"),
-             "argv": [str(binary_path), "1000"]},
+             "argv": [str(binary_path), *producer["run_arguments"]]},
         ],
         "execution_boundary": "Only --execute dispatches these fixed argv vectors with shell=False. This phase does not dispatch them; fake subprocess tests only."
     }
@@ -208,7 +221,7 @@ def validate_execution_contract(plan: dict[str, Any], output_root: str) -> None:
     root = Path(output_root).resolve()
     generated_root = root / "generated_headers" / "verilator"
     contract = plan.get("generated_header_contract", {})
-    if contract.get("producer") != "controlled repository-defined Verilator --binary argv":
+    if contract.get("producer") != "controlled repository-defined Verilator --cc --sv --exe argv":
         raise ContractError("missing declared generated-header producer contract")
     if Path(contract.get("expected_output_root", "")).resolve() != generated_root:
         raise ContractError("generated-header output is not constrained to the case runtime root")
@@ -218,9 +231,17 @@ def validate_execution_contract(plan: dict[str, Any], output_root: str) -> None:
     if not producer_inputs or any(not under(Path(item.get("delivery_path", "")), E3_ROOT) for item in producer_inputs):
         raise ContractError("unapproved source input in generated-header producer contract")
     commands = plan.get("expected_build_command_sequence", [])
-    if len(commands) != 2 or commands[0].get("argv", [None])[0] != "verilator":
+    if len(commands) != 3 or commands[0].get("argv", [None])[0] != "verilator":
         raise ContractError("missing fixed Verilator command definition")
-    if commands[1].get("argv", [None])[0] != str(generated_root / f"V{plan.get('top_module', '')}"):
+    verilator_argv = commands[0]["argv"]
+    required_options = ["--cc", "--sv", "--top-module", "--Mdir", "--exe", "-CFLAGS"]
+    if any(option not in verilator_argv for option in required_options) or "--binary" in verilator_argv:
+        raise ContractError("invalid fixed Verilator compatibility command definition")
+    if [verilator_argv.index(option) for option in required_options] != sorted(verilator_argv.index(option) for option in required_options):
+        raise ContractError("invalid fixed Verilator compatibility option ordering")
+    if commands[1].get("argv", [None])[0] != "/usr/bin/make" or commands[1]["argv"][-1] != f"V{plan.get('top_module', '')}.mk":
+        raise ContractError("missing runtime-local generated-Makefile command definition")
+    if commands[2].get("argv", [None])[0] != str(generated_root / f"V{plan.get('top_module', '')}"):
         raise ContractError("missing fixed simulation command definition")
     for command in commands:
         if not isinstance(command.get("argv"), list) or not under(Path(command.get("cwd", "")), root):
