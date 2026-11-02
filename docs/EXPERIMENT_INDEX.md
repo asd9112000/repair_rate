@@ -8,7 +8,7 @@ E0--E5 contain no imported experiment material.
 | Unit | Frozen scope | Status |
 | --- | --- | --- |
 | E0 | Six-case static raw / analysis / plotting | PLANNED |
-| E1 | N2 matched 6+1 hardware | Full seven-case 20 ns PPA evidence imported; Tier A current-environment synthesis recorded, Tier B evidence-only/source identity unresolved, Tier C excluded; historical equivalence unresolved |
+| E1 | N2 matched 6+1 hardware | Seven physical RTL case trees retained: Tier A current-environment synthesis recorded; Tier B has eight postdated candidate closures, evidence-only/source identity unresolved and execution-ineligible; Tier C excluded; historical equivalence unresolved |
 | E2 | Hardware-optimization ablation / RQ4 | PLANNED |
 | E3 | N3 pipeline-depth | PLANNED |
 | E4 | Latency | PLANNED |
