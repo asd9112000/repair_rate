@@ -77,3 +77,9 @@ a build product or simulation existed. The compatible contract is documented
 and fake-subprocess tested only; a separately authorized phase is required
 before a new execution root is attempted. P0/P5 comparison is still
 `NOT_COMPARED`; P6/P7 parser/comparison remains unimplemented.
+
+Phase 23 attempted that compatible contract and failed because the runner did
+not create the parent of the case-local `--Mdir` before Verilator generated
+output. No Make/C++ or binary stage was reached. A future authorized runner
+patch must establish that runtime-local parent before dispatch, followed by a
+new execution root and fresh preflight.

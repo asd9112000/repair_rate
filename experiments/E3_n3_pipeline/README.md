@@ -33,6 +33,11 @@ producer plus runtime-local generated Makefile contract. Its status is
 `DOCUMENTED_EXECUTION_NOT_YET_RERUN`; no new execution was performed by this
 compatibility patch.
 
+The Phase 23 retry is recorded as `FAIL`: the compatible producer passed the
+former option-parser block but could not write its runtime-local generated
+output because the runner had not created the `--Mdir` parent. See the
+[Phase 23 validation record](validation/PHASE23_CURRENT_ENV_FUNCTIONAL_EXECUTION_RETRY.md).
+
 ## Execution and comparison boundary
 
 The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RUN`; no

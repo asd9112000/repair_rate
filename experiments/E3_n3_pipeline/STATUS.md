@@ -5,6 +5,7 @@
 - Execution entry point: controlled `--execute` accepts only fixed repository-defined argument vectors and a new approved runtime root; no successful execution has completed.
 - Current-environment functional execution: `FAIL` in Phase 22; Verilator 4.028 rejected the fixed `--binary` producer argument before build. See `validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md`.
 - Compatibility patch: documented `--cc --sv --exe` plus runtime-local generated-Makefile contract; fake-subprocess tested only, no rerun yet.
+- Current-environment functional retry: `FAIL` in Phase 23; Verilator could not write the configured runtime-local `--Mdir` because its parent was absent. See `validation/PHASE23_CURRENT_ENV_FUNCTIONAL_EXECUTION_RETRY.md`.
 - Comparison entry point: `DOCUMENTATION_GAP`.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
 - P6/P7 parser/comparison contract: unimplemented.
