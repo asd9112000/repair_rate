@@ -3,13 +3,13 @@
 `PLANNED` is not `IMPORTED_UNVALIDATED`, and neither status is generally
 `VALIDATED`. E6 has imported source, selected historical evidence, and
 provenance; its documented P2-compatible 1k gate is separately recorded below.
-E0--E5 contain no imported experiment material.
+E0 and E3--E5 contain no imported experiment material. E2 retains a bounded noncanonical ablation source/evidence package only.
 
 | Unit | Frozen scope | Status |
 | --- | --- | --- |
 | E0 | Six-case static raw / analysis / plotting | PLANNED |
 | E1 | N2 matched 6+1 hardware | Seven physical RTL case trees retained: Tier A current-environment synthesis recorded; Tier B has eight postdated candidate closures, evidence-only/source identity unresolved and execution-ineligible; Tier C excluded; historical equivalence unresolved |
-| E2 | Hardware-optimization ablation / RQ4 | PLANNED |
+| E2 | Hardware-optimization ablation / RQ4 | IMPORTED_UNVALIDATED; EVIDENCE_RETENTION_ONLY; noncanonical G2X2 N2 pre-optimization ablation, not delivery-executable |
 | E3 | N3 pipeline-depth | PLANNED |
 | E4 | Latency | PLANNED |
 | E5 | R3 formal repair rate | PLANNED |
@@ -24,3 +24,5 @@ runner distinction, see
 [E6 Priority Sensitivity](../experiments/E6_priority/README.md). The exact
 completed 1k replay scope, evidence, and limitations are recorded in
 [`E6_G5_P2_1K.md`](validation/E6_G5_P2_1K.md).
+
+For E2 retention scope, historical-oracle boundary, and entry-point limitations, see [E2 Optimization Ablation](../experiments/E2_hardware_optimization/README.md).
