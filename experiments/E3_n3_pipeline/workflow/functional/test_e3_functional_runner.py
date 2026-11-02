@@ -67,6 +67,7 @@ class E3FunctionalRunnerTests(unittest.TestCase):
             RUNNER.write_dry_run(plan, str(output))
         fake_run.assert_not_called()
         self.assertEqual(json.loads((output / "dry_run_plan.json").read_text())["snapshot"], "P6")
+        self.assertFalse((output / "generated_headers").exists())
         self.assertFalse((RUNNER.E3_ROOT / "generated_headers").exists())
 
     def test_execute_uses_intercepted_fixed_argument_vectors_and_shell_false(self) -> None:
@@ -87,6 +88,25 @@ class E3FunctionalRunnerTests(unittest.TestCase):
         self.assertEqual(json.loads((output / "PRE_BUILD_EVIDENCE.json").read_text())["snapshot"], "P7")
         self.assertEqual(sha := RUNNER.sha256_file(output / RUNNER.MASK_STAGING_RELATIVE), MASK_HASH)
         self.assertEqual(sha, MASK_HASH)
+
+    def test_each_execute_case_prepares_exact_mdir_parent_before_verilator(self) -> None:
+        for snapshot in ("P0", "P5", "P6", "P7"):
+            with self.subTest(snapshot=snapshot):
+                plan, output = self.request(snapshot, "execute-" + snapshot)
+                mdir = Path(plan["generated_header_contract"]["expected_output_root"])
+                expected_parent = output / "generated_headers"
+
+                def fake_run(argv, **kwargs):
+                    self.assertTrue(expected_parent.is_dir())
+                    self.assertEqual(mdir.parent, expected_parent)
+                    self.assertFalse(mdir.exists())
+                    self.assertTrue(RUNNER.under(expected_parent, output))
+                    return object()
+
+                with patch.object(RUNNER.subprocess, "run", side_effect=fake_run):
+                    RUNNER.execute_plan(plan, str(output))
+                self.assertTrue(expected_parent.is_dir())
+                self.assertFalse(mdir.exists())
 
     def test_missing_generated_header_producer_contract_rejects_before_dispatch(self) -> None:
         plan, output = self.request("P0")

@@ -216,6 +216,21 @@ def write_dry_run(plan: dict[str, Any], output_root: str) -> None:
     write_common_evidence(plan, output_root, "dry_run_plan.json", "DOCUMENTED_EXECUTION_NOT_YET_RUN\nNO_BUILD_OR_SIMULATION_EXECUTED")
 
 
+def prepare_generated_header_parent(plan: dict[str, Any], root: Path) -> Path:
+    """Create only the case-local parent required by the configured --Mdir."""
+    configured_mdir = Path(plan["generated_header_contract"]["expected_output_root"]).resolve()
+    expected_mdir = (root / "generated_headers" / "verilator").resolve()
+    if configured_mdir != expected_mdir or not under(configured_mdir, root):
+        raise ContractError("generated-header output is not constrained to the case runtime root")
+    parent = configured_mdir.parent
+    if parent != (root / "generated_headers").resolve() or not under(parent, root):
+        raise ContractError("generated-header parent escapes the case runtime root")
+    if configured_mdir.exists() or parent.exists():
+        raise ContractError("generated-header runtime path unexpectedly exists before Verilator dispatch")
+    parent.mkdir()
+    return parent
+
+
 def validate_execution_contract(plan: dict[str, Any], output_root: str) -> None:
     """Reject a malformed or caller-modified plan before it can dispatch tools."""
     root = Path(output_root).resolve()
@@ -252,6 +267,7 @@ def execute_plan(plan: dict[str, Any], output_root: str) -> None:
     """Dispatch fixed commands only after immutable pre-build evidence is written."""
     validate_execution_contract(plan, output_root)
     root = write_common_evidence(plan, output_root, "execution_plan.json", "PRE_BUILD_EVIDENCE_RECORDED")
+    prepare_generated_header_parent(plan, root)
     staged_mask = root / MASK_STAGING_RELATIVE
     staged_mask.parent.mkdir(parents=True, exist_ok=False)
     shutil.copyfile(plan["fixed_mask"]["delivery_path"], staged_mask)

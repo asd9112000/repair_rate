@@ -40,7 +40,7 @@ output because the runner had not created the `--Mdir` parent. See the
 
 ## Execution and comparison boundary
 
-The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RUN`; no
+The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RERUN`; no
 qualified functional build or synthesis environment, parser, or comparator has
 been established. The comparison entry point remains `DOCUMENTATION_GAP`.
 P0/P5 execution comparison remains `NOT_COMPARED`; P6/P7 parser/comparison

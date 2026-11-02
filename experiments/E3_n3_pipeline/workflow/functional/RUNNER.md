@@ -1,4 +1,4 @@
-# E3 functional runner — controlled execution enabled, not yet run
+# E3 functional runner — controlled execution enabled, retry pending
 
 `e3_functional_runner.py` has one purpose in the current phase: verify a
 selected retained RTL closure and fixed-mask input, then write a case-local
@@ -50,6 +50,12 @@ writes the source hashes, C++ input hashes, fixed-mask identity, generated-heade
 contract, and exact command vectors into the new runtime directory. It stages
 the fixed mask only under that directory. P0, P5, P6, and P7 are the complete
 supported scope.
+
+In execute mode, before Verilator is dispatched, the runner creates exactly
+`<case>/generated_headers`, the case-local parent of the configured
+`<case>/generated_headers/verilator` Mdir. It does not create the Mdir itself
+or any generated header during dry-run. The generated build tree remains below
+the caller-selected external runtime root and is never committed.
 
 ## Verilator 4.028-compatible producer contract
 
