@@ -1,3 +1,5 @@
+> Delivery hierarchy: this historical seven-case table is retained evidence. Delivery-local executable/current-environment reproduction is established only for Tier A (RECAM_N2, G2X2_N2_RC_EARLY_CA_LIVE, G2X2_N2_RC_GROUP_CA_LIVE); Tier B rows are supporting historical evidence only.
+
 # Authoritative N2 seven-case matched 20 ns dataset
 
 ## Dataset identity and current gate

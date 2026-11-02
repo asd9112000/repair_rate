@@ -1,3 +1,5 @@
+> E1 hierarchy: Tier A is the primary delivery-local result set. Tier B is supporting historical evidence with unresolved generating-source provenance and no execution eligibility.
+
 # Latest N2 seven-case status
 
 ```text

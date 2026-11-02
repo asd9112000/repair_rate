@@ -1,3 +1,5 @@
+> E1 hierarchy: Tier A is the delivery-local executable/current-environment set; any Tier B timing rows remain historical supporting evidence only.
+
 # N2 six-case CA-LIVE timing sweep
 
 This archive closes the 10/15/20/25 ns timing characterization for the frozen

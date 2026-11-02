@@ -8,7 +8,7 @@ E0 and E3--E5 contain no imported experiment material. E2 retains a bounded nonc
 | Unit | Frozen scope | Status |
 | --- | --- | --- |
 | E0 | Six-case static raw / analysis / plotting | PLANNED |
-| E1 | N2 matched 6+1 hardware | Seven physical RTL case trees retained: Tier A current-environment synthesis recorded; Tier B has eight postdated candidate closures, evidence-only/source identity unresolved and execution-ineligible; Tier C excluded; historical equivalence unresolved |
+| E1 | N2 matched 6+1 hardware | Tier A is the primary delivery-local result set: content-verified snapshots and current-environment 20 ns synthesis recorded; 33 observed numeric matches do not resolve historical equivalence. Tier B retains eight postdated candidate closures as supporting historical evidence only, source identity unresolved and execution-ineligible; Tier C excluded. See experiments/E1_n2_6plus1/README.md and STATUS.md. |
 | E2 | Hardware-optimization ablation / RQ4 | IMPORTED_UNVALIDATED; EVIDENCE_RETENTION_ONLY; noncanonical G2X2 N2 pre-optimization ablation, not delivery-executable |
 | E3 | N3 pipeline-depth | PLANNED |
 | E4 | Latency | PLANNED |

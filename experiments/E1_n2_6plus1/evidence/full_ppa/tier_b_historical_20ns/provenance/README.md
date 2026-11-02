@@ -1,3 +1,5 @@
+> E1 boundary: this archive is Tier B supporting historical evidence, not a delivery-local executable reproduction set. Tier B source provenance remains unresolved and execution eligibility is NO.
+
 # Remaining-four N2 CA-LIVE latency archive
 
 Measurement boundary for every table in this directory:

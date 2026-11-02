@@ -1,3 +1,5 @@
+> E1 hierarchy: FULL provenance rows correspond to Tier A primary cases. PARTIAL provenance rows correspond to Tier B supporting historical evidence and are not delivery-local executable reproduction.
+
 # Seven-case provenance limitations
 
 FULL provenance: RECAM and both G2X2-RC CA-LIVE rows retain per-run source
