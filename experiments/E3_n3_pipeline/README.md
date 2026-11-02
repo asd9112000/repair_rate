@@ -14,20 +14,21 @@ E3 retains versioned P0/P5/P6/P7 N3 pipeline-depth source snapshots, the hash-ve
 - P6/P7 summaries are retained tracked historical evidence.
 - P6/P7 raw reports are retained byte-for-byte as `HASH_LOCKED_RAW_REPORT_PROVENANCE_UNRESOLVED`; they are not execution-validated oracle data.
 
-## Functional dry-run entry point
+## Functional entry point
 
-The repository-relative functional runner now verifies a selected P0/P5/P6/P7
-source closure and the fixed-mask hash, then writes only a case-local build
-plan. It is `DOCUMENTED_DRY_RUN_ONLY`; `--execute` is fail-closed and no
-functional build or simulation has run. See
+The repository-relative functional runner verifies a selected P0/P5/P6/P7
+source closure and the fixed-mask hash before writing a case-local build plan.
+Its controlled `--execute` path accepts only fixed repository-defined command
+vectors and runtime-local outputs. It is `DOCUMENTED_EXECUTION_NOT_YET_RUN`:
+no functional build or simulation has run. See
 [functional runner](workflow/functional/RUNNER.md).
 
 ## Execution and comparison boundary
 
-The E3 functional entry point is `DOCUMENTED_DRY_RUN_ONLY`; no qualified
-functional build or synthesis environment, parser, or comparator has been
-established. The comparison entry point remains `DOCUMENTATION_GAP`. P0/P5
-execution comparison remains `NOT_COMPARED`; P6/P7 parser/comparison remains
-unimplemented.
+The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RUN`; no
+qualified functional build or synthesis environment, parser, or comparator has
+been established. The comparison entry point remains `DOCUMENTATION_GAP`.
+P0/P5 execution comparison remains `NOT_COMPARED`; P6/P7 parser/comparison
+remains unimplemented.
 
 See [status](STATUS.md), [import inventory](metadata/IMPORT_INVENTORY.csv), and [provenance](metadata/PROVENANCE.md).

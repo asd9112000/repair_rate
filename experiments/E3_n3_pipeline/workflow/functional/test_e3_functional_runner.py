@@ -1,13 +1,16 @@
 #!/usr/bin/env python3
-"""Focused contract tests; they never invoke a build, simulator, or EDA tool."""
+"""Focused E3 runner tests using intercepted subprocess calls only."""
 
 from __future__ import annotations
 
 import importlib.util
 import json
+import io
 import tempfile
 import unittest
+from contextlib import redirect_stderr
 from pathlib import Path
+from unittest.mock import patch
 
 
 RUNNER_PATH = Path(__file__).with_name("e3_functional_runner.py")
@@ -35,48 +38,76 @@ class E3FunctionalRunnerTests(unittest.TestCase):
         plan = RUNNER.build_plan(snapshot, str(MASK), MASK_HASH, str(output))
         return plan, output
 
-    def test_all_supported_snapshots_resolve_hash_verified_closures(self) -> None:
+    def test_all_supported_snapshots_produce_hash_verified_execution_plans(self) -> None:
         expected = {"P0": 7, "P5": 8, "P6": 8, "P7": 8}
         for snapshot, count in expected.items():
             with self.subTest(snapshot=snapshot):
-                plan, _ = self.request(snapshot, snapshot)
+                plan, output = self.request(snapshot, snapshot)
                 self.assertEqual(len(plan["source_closure"]), count)
                 self.assertEqual(plan["fixed_mask"]["sha256"], MASK_HASH)
                 self.assertEqual(plan["generated_header_contract"]["status"], "GENERATED_BUILD_OUTPUT_NOT_CREATED")
+                self.assertTrue(all(under_path["delivery_path"].startswith(str(RUNNER.E3_ROOT))
+                                    for under_path in plan["functional_cpp_inputs"]))
+                self.assertTrue(RUNNER.under(Path(plan["generated_header_contract"]["expected_output_root"]), output))
 
-    def test_dry_run_writes_only_case_local_plan(self) -> None:
+    def test_dry_run_never_invokes_build_command(self) -> None:
         plan, output = self.request("P6")
-        RUNNER.write_dry_run(plan, str(output))
+        with patch.object(RUNNER.subprocess, "run") as fake_run:
+            RUNNER.write_dry_run(plan, str(output))
+        fake_run.assert_not_called()
         self.assertEqual(json.loads((output / "dry_run_plan.json").read_text())["snapshot"], "P6")
         self.assertFalse((RUNNER.E3_ROOT / "generated_headers").exists())
 
-    def test_unsupported_snapshot_and_bad_mask_are_rejected(self) -> None:
+    def test_execute_uses_intercepted_fixed_argument_vectors_and_shell_false(self) -> None:
+        plan, output = self.request("P7")
+        calls = []
+
+        def fake_run(argv, **kwargs):
+            calls.append((argv, kwargs))
+            return object()
+
+        with patch.object(RUNNER.subprocess, "run", side_effect=fake_run):
+            RUNNER.execute_plan(plan, str(output))
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(calls[0][0], plan["expected_build_command_sequence"][0]["argv"])
+        self.assertTrue(all(isinstance(argv, list) for argv, _ in calls))
+        self.assertTrue(all(kwargs["shell"] is False and kwargs["check"] is True for _, kwargs in calls))
+        self.assertEqual(json.loads((output / "PRE_BUILD_EVIDENCE.json").read_text())["snapshot"], "P7")
+        self.assertEqual(sha := RUNNER.sha256_file(output / RUNNER.MASK_STAGING_RELATIVE), MASK_HASH)
+        self.assertEqual(sha, MASK_HASH)
+
+    def test_missing_generated_header_producer_contract_rejects_before_dispatch(self) -> None:
+        plan, output = self.request("P0")
+        plan["generated_header_contract"]["producer"] = ""
+        with patch.object(RUNNER.subprocess, "run") as fake_run:
+            with self.assertRaisesRegex(RUNNER.ContractError, "missing declared generated-header producer"):
+                RUNNER.execute_plan(plan, str(output))
+        fake_run.assert_not_called()
+
+    def test_unsupported_snapshot_and_fixed_mask_guards_reject(self) -> None:
         with self.assertRaisesRegex(RUNNER.ContractError, "unsupported snapshot"):
             self.request("P99")
         with self.assertRaisesRegex(RUNNER.ContractError, "SHA-256"):
             RUNNER.build_plan("P0", str(MASK), "0" * 64, str(RUNNER.APPROVED_RUNTIME_ROOT / "bad"))
         with self.assertRaisesRegex(RUNNER.ContractError, "fixed-mask input"):
             RUNNER.build_plan("P0", str(MASK.with_name("missing.csv")), MASK_HASH, str(RUNNER.APPROVED_RUNTIME_ROOT / "bad2"))
+        e1_asset = RUNNER.REPOSITORY_ROOT / "experiments/E1_n2_6plus1"
+        with self.assertRaisesRegex(RUNNER.ContractError, "fixed-mask input"):
+            RUNNER.build_plan("P0", str(e1_asset), MASK_HASH, str(RUNNER.APPROVED_RUNTIME_ROOT / "e1"))
 
-    def test_external_and_existing_output_roots_are_rejected(self) -> None:
+    def test_output_isolation_and_command_overrides_reject(self) -> None:
         with self.assertRaisesRegex(RUNNER.ContractError, "runtime output root"):
             RUNNER.build_plan("P0", str(MASK), MASK_HASH, self.tempdir.name)
         existing = RUNNER.APPROVED_RUNTIME_ROOT / "existing"
         existing.mkdir()
         with self.assertRaisesRegex(RUNNER.ContractError, "already exists"):
             RUNNER.build_plan("P0", str(MASK), MASK_HASH, str(existing))
-
-    def test_execute_is_fail_closed_without_build_invocation(self) -> None:
-        with self.assertRaisesRegex(RUNNER.ContractError, "later authorized"):
-            RUNNER.main(["--snapshot", "P0", "--fixed-mask", str(MASK),
-                         "--expected-fixed-mask-sha256", MASK_HASH,
-                         "--output-root", str(RUNNER.APPROVED_RUNTIME_ROOT / "execute"), "--execute"])
-
-    def test_plan_marks_every_future_command_not_executed(self) -> None:
-        plan, _ = self.request("P7")
-        self.assertTrue(all(step["status"] == "NOT_EXECUTED"
-                            for step in plan["expected_build_command_sequence"]))
-        self.assertNotIn("subprocess.", RUNNER_PATH.read_text(encoding="utf-8"))
+        with redirect_stderr(io.StringIO()):
+            with self.assertRaises(SystemExit):
+                RUNNER.parse_args(["--snapshot", "P0", "--fixed-mask", str(MASK),
+                                   "--expected-fixed-mask-sha256", MASK_HASH,
+                                   "--output-root", str(RUNNER.APPROVED_RUNTIME_ROOT / "override"),
+                                   "--dry-run", "--verilator", "/tmp/not-approved"])
 
 
 if __name__ == "__main__":

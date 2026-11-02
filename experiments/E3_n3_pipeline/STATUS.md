@@ -1,8 +1,8 @@
 # E3 status
 
 - Result classification: `PRIMARY_HISTORICAL_RESULT_WITH_RECONSTRUCTED_EXECUTION_INPUTS`.
-- Functional runner entry point: `DOCUMENTED_DRY_RUN_ONLY`; see `workflow/functional/RUNNER.md`.
-- Execution entry point: no execution is authorized; `--execute` fails closed.
+- Functional runner entry point: `DOCUMENTED_EXECUTION_NOT_YET_RUN`; see `workflow/functional/RUNNER.md`.
+- Execution entry point: controlled `--execute` accepts only fixed repository-defined argument vectors and a new approved runtime root; no execution has run.
 - Comparison entry point: `DOCUMENTATION_GAP`.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
 - P6/P7 parser/comparison contract: unimplemented.
