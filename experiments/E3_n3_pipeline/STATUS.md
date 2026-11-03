@@ -1,15 +1,16 @@
 # E3 status
 
 - Result classification: `PRIMARY_HISTORICAL_RESULT_WITH_RECONSTRUCTED_EXECUTION_INPUTS`.
-- Functional runner entry point: `DOCUMENTED_EXECUTION_NOT_YET_RERUN`; see `workflow/functional/RUNNER.md`.
-- Execution entry point: controlled `--execute` accepts only fixed repository-defined argument vectors and a new approved runtime root; no successful execution has completed.
+- Functional runner entry point: `CURRENT_ENVIRONMENT_FUNCTIONAL_EXECUTION_PASS`; see `workflow/functional/RUNNER.md` and `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
+- Execution entry point: controlled `--execute` accepts only fixed repository-defined argument vectors and a new approved runtime root; one P0/P5/P6/P7 current-environment run completed successfully in Phase 23.2.
 - Current-environment functional execution: `FAIL` in Phase 22; Verilator 4.028 rejected the fixed `--binary` producer argument before build. See `validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md`.
-- Compatibility patch: documented `--cc --sv --exe` plus runtime-local generated-Makefile contract; fake-subprocess tested only, no rerun yet.
-- Current-environment functional retry: `FAIL` in Phase 23; Verilator could not write the configured runtime-local `--Mdir` because its parent was absent. See `validation/PHASE23_CURRENT_ENV_FUNCTIONAL_EXECUTION_RETRY.md`.
+- Compatibility patch: documented `--cc --sv --exe` plus runtime-local generated-Makefile contract; the Phase 23.1 parent-preparation patch was followed by the successful Phase 23.2 current-environment run.
+- Current-environment functional retry: `PASS` in Phase 23.2; all P0/P5/P6/P7 cases completed Verilator generation, runtime-local Make/C++ build, and the 1000-vector binary lockstep run. See `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
 - Comparison entry point: `DOCUMENTATION_GAP`.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
 - P6/P7 parser/comparison contract: unimplemented.
 - P0/P5 execution comparison: `NOT_COMPARED`.
 - Future execution requires validation of the documented generated-header contract, a qualified current tool/library environment, external runtime-root contract, parser, and approved comparison contract.
 
-No E3 reproduction or validation PASS is claimed by this evidence import.
+This current-environment functional PASS is not a claim of historical-equivalent
+reproduction, PPA validation, timing, area, synthesis, or raw-report comparison.

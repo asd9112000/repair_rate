@@ -1,10 +1,10 @@
 # E3 functional runner — controlled execution enabled, retry pending
 
-`e3_functional_runner.py` has one purpose in the current phase: verify a
-selected retained RTL closure and fixed-mask input, then write a case-local
-future-build plan. `--execute` is now a bounded future execution path, but no
-Verilator, C++ compiler, simulator, DC, or other EDA tool has run in this
-phase.
+`e3_functional_runner.py` verifies a selected retained RTL closure and
+fixed-mask input, then writes a case-local build plan. Its bounded `--execute`
+path has completed once for P0, P5, P6, and P7 in the recorded
+current-environment Phase 23.2 run; this does not establish
+historical-equivalent reproduction.
 
 ## Supported scope
 
@@ -77,15 +77,11 @@ producer, hashed inputs, planned case-local output location, consumers, and the
 validation that a future execution phase must complete. It neither creates a
 header during dry-run nor substitutes a historical generated file.
 
-Current status is `DOCUMENTED_EXECUTION_NOT_YET_RERUN`. Phase 22 recorded the
-first controlled attempt as `FAIL`: Verilator 4.028 rejected `--binary` before
-a build product or simulation existed. The compatible contract is documented
-and fake-subprocess tested only; a separately authorized phase is required
-before a new execution root is attempted. P0/P5 comparison is still
-`NOT_COMPARED`; P6/P7 parser/comparison remains unimplemented.
-
-Phase 23 attempted that compatible contract and failed because the runner did
-not create the parent of the case-local `--Mdir` before Verilator generated
-output. No Make/C++ or binary stage was reached. A future authorized runner
-patch must establish that runtime-local parent before dispatch, followed by a
-new execution root and fresh preflight.
+Phase 22 recorded the first controlled attempt as `FAIL`: Verilator 4.028
+rejected `--binary` before a build product or simulation existed. Phase 23 then
+passed that option-parser block but failed because the runner had not created
+the case-local `--Mdir` parent. Following the parent-preparation patch, Phase
+23.2 completed one fresh-runtime-root P0/P5/P6/P7 run with this fixed contract.
+See `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
+P0/P5 comparison remains `NOT_COMPARED`; P6/P7 parser/comparison remains
+unimplemented.

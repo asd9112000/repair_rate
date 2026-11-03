@@ -28,10 +28,10 @@ installed Verilator 4.028 rejected the runner's fixed `--binary` producer
 argument before generated output or simulation. See the
 [Phase 22 validation record](validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md).
 
-The runner now documents the Verilator-4.028-compatible `--cc --sv --exe`
-producer plus runtime-local generated Makefile contract. Its status is
-`DOCUMENTED_EXECUTION_NOT_YET_RERUN`; no new execution was performed by this
-compatibility patch.
+The runner uses the Verilator-4.028-compatible `--cc --sv --exe` producer plus
+runtime-local generated Makefile contract. Phase 23.2 completed one controlled
+current-environment functional run for each P0/P5/P6/P7 retained closure; see
+[the Phase 23.2 validation record](validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md).
 
 The Phase 23 retry is recorded as `FAIL`: the compatible producer passed the
 former option-parser block but could not write its runtime-local generated
@@ -40,9 +40,10 @@ output because the runner had not created the `--Mdir` parent. See the
 
 ## Execution and comparison boundary
 
-The E3 functional entry point is `DOCUMENTED_EXECUTION_NOT_YET_RERUN`; no
-qualified functional build or synthesis environment, parser, or comparator has
-been established. The comparison entry point remains `DOCUMENTATION_GAP`.
+The E3 functional entry point is `CURRENT_ENVIRONMENT_FUNCTIONAL_EXECUTION_PASS`
+for the recorded P0/P5/P6/P7 fixed-contract run. This does not qualify a
+historical-equivalent functional environment, synthesis environment, parser, or
+comparator. The comparison entry point remains `DOCUMENTATION_GAP`.
 P0/P5 execution comparison remains `NOT_COMPARED`; P6/P7 parser/comparison
 remains unimplemented.
 
