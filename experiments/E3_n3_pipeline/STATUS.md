@@ -6,9 +6,12 @@
 - Current-environment functional execution: `FAIL` in Phase 22; Verilator 4.028 rejected the fixed `--binary` producer argument before build. See `validation/PHASE22_CURRENT_ENV_FUNCTIONAL_EXECUTION.md`.
 - Compatibility patch: documented `--cc --sv --exe` plus runtime-local generated-Makefile contract; the Phase 23.1 parent-preparation patch was followed by the successful Phase 23.2 current-environment run.
 - Current-environment functional retry: `PASS` in Phase 23.2; all P0/P5/P6/P7 cases completed Verilator generation, runtime-local Make/C++ build, and the 1000-vector binary lockstep run. See `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
-- Comparison entry point: `DOCUMENTATION_GAP`.
+- P6/P7 comparison entry point: `PARSER_COMPARATOR_INTERFACE_READY`; see
+  `workflow/ppa/README.md`. No current PPA result table exists.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
-- P6/P7 parser/comparison contract: unimplemented.
+- P6/P7 parser/comparison contract: V1 delivery-local hash-verified interface
+  implemented; raw-report provenance remains unresolved and current PPA
+  comparison remains not run.
 - P0/P5 execution comparison: `NOT_COMPARED`.
 - Future execution requires validation of the documented generated-header contract, a qualified current tool/library environment, external runtime-root contract, parser, and approved comparison contract.
 

@@ -19,8 +19,8 @@ E3 retains versioned P0/P5/P6/P7 N3 pipeline-depth source snapshots, the hash-ve
 The repository-relative functional runner verifies a selected P0/P5/P6/P7
 source closure and the fixed-mask hash before writing a case-local build plan.
 Its controlled `--execute` path accepts only fixed repository-defined command
-vectors and runtime-local outputs. No successful functional build or simulation
-has completed. See
+vectors and runtime-local outputs. The recorded Phase 23.2 current-environment
+run completed its bounded functional build and simulation scope; see
 [functional runner](workflow/functional/RUNNER.md).
 
 The first controlled current-environment attempt is recorded as `FAIL`: the
@@ -43,8 +43,9 @@ output because the runner had not created the `--Mdir` parent. See the
 The E3 functional entry point is `CURRENT_ENVIRONMENT_FUNCTIONAL_EXECUTION_PASS`
 for the recorded P0/P5/P6/P7 fixed-contract run. This does not qualify a
 historical-equivalent functional environment, synthesis environment, parser, or
-comparator. The comparison entry point remains `DOCUMENTATION_GAP`.
-P0/P5 execution comparison remains `NOT_COMPARED`; P6/P7 parser/comparison
-remains unimplemented.
+comparator. P0/P5 execution comparison remains `NOT_COMPARED`. P6/P7 has a
+delivery-local hash-verified parser/comparator interface, but no current PPA
+result table; see [the P6/P7 workflow](workflow/ppa/README.md) and
+[Phase 24 validation](validation/PHASE24_P6_P7_ORACLE_PARSER_COMPARATOR.md).
 
 See [status](STATUS.md), [import inventory](metadata/IMPORT_INVENTORY.csv), and [provenance](metadata/PROVENANCE.md).

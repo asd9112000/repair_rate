@@ -83,5 +83,6 @@ passed that option-parser block but failed because the runner had not created
 the case-local `--Mdir` parent. Following the parent-preparation patch, Phase
 23.2 completed one fresh-runtime-root P0/P5/P6/P7 run with this fixed contract.
 See `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
-P0/P5 comparison remains `NOT_COMPARED`; P6/P7 parser/comparison remains
-unimplemented.
+P0/P5 comparison remains `NOT_COMPARED`. The separate P6/P7 PPA parser and
+comparator interface is documented in `../ppa/README.md`; it does not run
+synthesis or provide a current PPA result in this workflow.

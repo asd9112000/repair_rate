@@ -1,0 +1,24 @@
+{
+  "schema": "DATE2026_E3_P6_P7_ORACLE_CONTRACT",
+  "version": "V1",
+  "supported_snapshots": ["P6", "P7"],
+  "raw_report_selector": {
+    "artifact_type": "HASH_LOCKED_UNTRACKED_RAW_EVIDENCE",
+    "filename": "qos.rpt",
+    "provenance_status": "HASH_LOCKED_RAW_REPORT_PROVENANCE_UNRESOLVED"
+  },
+  "tracked_summary_selector": {
+    "filenames": ["N3_P6_TIMING_SWEEP_SUMMARY.csv", "N3_P7_TIMING_SWEEP_SUMMARY.csv"],
+    "provenance_status": "TRACKED_SUMMARY_EVIDENCE_HISTORICAL_RESULT"
+  },
+  "exact_fields": [
+    "setup_status", "setup_violations", "comb_cells", "seq_cells",
+    "total_cells", "max_transition_violations", "max_cap_violations",
+    "max_fanout_violations"
+  ],
+  "tolerance_required_fields": [
+    "wns_ns", "tns_ns", "critical_delay_ns", "cell_area_um2", "ge",
+    "comb_area_um2", "seq_area_um2"
+  ],
+  "comparison_environment_requirement": "Both tables must identify a compatible current environment; V1 historical PPA environment identity is UNRESOLVED."
+}
