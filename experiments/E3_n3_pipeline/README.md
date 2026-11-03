@@ -45,9 +45,9 @@ for the recorded P0/P5/P6/P7 fixed-contract run. This does not qualify a
 historical-equivalent functional environment, synthesis environment, parser, or
 comparator. P0/P5 execution comparison remains `NOT_COMPARED`. P6/P7 has a
 delivery-local hash-verified parser/comparator interface and a fail-closed
-current-environment synthesis dry-run planner, but no current PPA result table
-and no enabled DC execution; see [the P6/P7 workflow](workflow/ppa/README.md),
+current-environment synthesis runner, but no current PPA result table and no
+recorded P6/P7 DC execution; see [the P6/P7 workflow](workflow/ppa/README.md),
 [Phase 24 validation](validation/PHASE24_P6_P7_ORACLE_PARSER_COMPARATOR.md), and
-[Phase 26 validation](validation/PHASE26_P6_P7_SYNTHESIS_RUNNER_DRY_RUN.md).
+[Phase 27 validation](validation/PHASE27_P6_P7_CONTROLLED_SYNTHESIS_ENABLEMENT.md).
 
 See [status](STATUS.md), [import inventory](metadata/IMPORT_INVENTORY.csv), and [provenance](metadata/PROVENANCE.md).

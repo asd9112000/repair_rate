@@ -1,8 +1,10 @@
 # E3 P6/P7 current-environment preparation, historical-evidence parser, and comparator
 
-This V1 workflow parses a bounded, delivery-local P6/P7 PPA oracle and
-compares it to a future parsed current-run table. It is not a synthesis flow;
-it invokes no DC, Verilator, Make, compiler, simulator, or historical script.
+The V1 parser/comparator parses a bounded, delivery-local P6/P7 PPA oracle and
+compares it to a future parsed current-run table; it invokes no DC, Verilator,
+Make, compiler, simulator, or historical script. The separately documented
+runner below can dispatch guarded current-environment DC execution, but this
+Phase 27 enablement does not invoke it.
 
 ## Contract and retained-input boundary
 
@@ -26,7 +28,7 @@ P6/P7 current-environment synthesis has not been run. A test-only fixture is
 kept under `testdata/` solely to exercise the CLI; it is not a current PPA
 result and must not be used as one.
 
-## Current-environment synthesis preparation: dry-run only
+## Current-environment synthesis preparation
 
 `e3_p6_p7_dc_runner.py` is a fail-closed preparation entry point, not an
 enabled synthesis command. It accepts only `P6` and `P7`, with clock targets
@@ -55,16 +57,40 @@ The dry-run writes only `source_closure.json`, `dry_run_plan.json`, and
 `dry_run.status` beneath the new case-local external runtime root. The plan
 names the future `reports/qos.rpt`, `reports/timing.rpt`, and
 `reports/constraints.rpt` paths, but does not create them or dispatch a tool.
-`--execute` is intentionally rejected as
-`E3_P6_P7_CONTROLLED_EXECUTION_NOT_ENABLED`; a separate authorized change is
-required before any DC invocation can exist. Future execution, if enabled,
-would use a fixed shell-free `tcsh -f <case-local launcher> <case-local Tcl>`
-argument vector and no caller-controlled wrapper, Tcl, source list, tool, or
-shell fragment.
 
-This preparation does not run DC, establish a current synthesis environment,
-reproduce historical PPA, resolve the historical tool/library identity, or
-permit a numerical historical-equivalence claim.
+## Controlled current-environment synthesis execution
+
+The same fully guarded command enables controlled execution when `--execute`
+replaces `--dry-run`:
+
+```bash
+python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_dc_runner.py \
+  --case P6 --timing-target-ns 20 \
+  --snapshot-root experiments/E3_n3_pipeline/snapshots/P6 \
+  --candidate-library "$SLOW_DB" --expected-library-sha256 "$SLOW_DB_SHA256" \
+  --output-root /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/<new-p6-20ns-root> \
+  --execute
+```
+
+After every guard succeeds, the runner creates a case-local launcher and a
+generated runtime Tcl under the fresh external output root, then dispatches
+only `/usr/bin/tcsh -f <case-local launcher> <case-local Tcl>` with
+`shell=False`. The launcher sources only the fixed
+`/cad/synopsys/CIC/synthesis.cshrc` and invokes `dc_shell -no_gui -f`; no
+caller-controlled wrapper, Tcl, source list, executable, environment setup
+file, command fragment, shell fragment, or report destination reaches the
+subprocess. The runtime Tcl emits only the parser contract reports
+`reports/qos.rpt`, `reports/timing.rpt`, and `reports/constraints.rpt`; it
+does not write a netlist, DDC, or SDC.
+
+Phase 27 enables this guarded execution path but does **not** invoke it. A
+future execution remains current-environment-only: it does not establish
+historical raw-report provenance, historical tool/library identity, or
+historical-equivalent PPA.
+
+Neither the Phase 27 enablement nor its dry-run validates a DC environment,
+reproduces historical PPA, resolves the historical tool/library identity, or
+permits a numerical historical-equivalence claim.
 
 ## Future case-local report adapter
 

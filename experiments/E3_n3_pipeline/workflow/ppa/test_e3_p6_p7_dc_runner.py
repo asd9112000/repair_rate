@@ -5,11 +5,11 @@ from __future__ import annotations
 
 import importlib
 import json
-import shutil
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 
@@ -41,6 +41,12 @@ class E3P6P7DCRunnerTests(unittest.TestCase):
         return (case, target, str(RUNNER.E3_ROOT / "snapshots" / case), LIBRARY,
                 expected_hash, str(self.runtime / output))
 
+    def cli_arguments(self, case, target, output, mode):
+        return ["--case", case, "--timing-target-ns", str(target),
+                "--snapshot-root", str(RUNNER.E3_ROOT / "snapshots" / case),
+                "--candidate-library", LIBRARY, "--expected-library-sha256", LIBRARY_SHA256,
+                "--output-root", str(self.runtime / output), mode]
+
     def test_each_case_and_allowed_target_writes_dry_run_only(self):
         for case in ("P6", "P7"):
             for target in (10, 15, 20, 25):
@@ -50,6 +56,11 @@ class E3P6P7DCRunnerTests(unittest.TestCase):
                     root = self.runtime / (case + str(target))
                     self.assertEqual(json.loads((root / "dry_run_plan.json").read_text())["mode"], "DRY_RUN_ONLY")
                     self.assertIn("EDA_EXECUTED=NO", (root / "dry_run.status").read_text())
+
+    def test_dry_run_never_dispatches_subprocess(self):
+        with patch.object(RUNNER.subprocess, "run") as dispatch:
+            self.assertEqual(RUNNER.main(self.cli_arguments("P6", 20, "dry-no-dispatch", "--dry-run")), 0)
+        dispatch.assert_not_called()
 
     def test_unsupported_cases_and_target_are_rejected(self):
         for case in ("P0", "P5", "UNKNOWN"):
@@ -80,15 +91,41 @@ class E3P6P7DCRunnerTests(unittest.TestCase):
         with self.assertRaises(RUNNER.ValidationError):
             RUNNER.build_plan(*self.arguments(case="P6;injected", output="injected"))
 
-    def test_fixed_shell_free_argv_and_execute_fail_closed(self):
-        plan = RUNNER.build_plan(*self.arguments(output="fixed"))
-        self.assertEqual(plan["fixed_subprocess"]["argv"][:2], ["tcsh", "-f"])
-        self.assertFalse(plan["fixed_subprocess"]["shell"])
-        self.assertEqual(RUNNER.main(["--case", "P6", "--timing-target-ns", "20",
-                                      "--snapshot-root", str(RUNNER.E3_ROOT / "snapshots/P6"),
-                                      "--candidate-library", LIBRARY, "--expected-library-sha256", LIBRARY_SHA256,
-                                      "--output-root", str(self.runtime / "no-execute"), "--execute"]), 2)
-        self.assertFalse((self.runtime / "no-execute").exists())
+    def test_each_case_target_execute_dispatches_only_fixed_wrapper(self):
+        with patch.object(RUNNER.subprocess, "run", return_value=SimpleNamespace(returncode=0)) as dispatch:
+            for case in ("P6", "P7"):
+                for target in (10, 15, 20, 25):
+                    with self.subTest(case=case, target=target):
+                        name = "execute-" + case + str(target)
+                        self.assertEqual(RUNNER.main(self.cli_arguments(case, target, name, "--execute")), 0)
+                        root = self.runtime / name
+                        call = dispatch.call_args
+                        self.assertEqual(call.args[0], [RUNNER.FIXED_TCSH, "-f",
+                                                        str(root / "invoke_approved_dc.csh"),
+                                                        str(root / "run_current_environment_dc.tcl")])
+                        self.assertEqual(call.kwargs, {"cwd": str(root), "shell": False, "check": False})
+                        self.assertIn("source /cad/synopsys/CIC/synthesis.cshrc",
+                                      (root / "invoke_approved_dc.csh").read_text())
+                        generated_tcl = (root / "run_current_environment_dc.tcl").read_text()
+                        self.assertNotIn("write_file", generated_tcl)
+                        self.assertEqual(generated_tcl.count("redirect -file"), 3)
+                        self.assertEqual([str(root / "reports" / name) for name in
+                                          ("qos.rpt", "timing.rpt", "constraints.rpt")],
+                                         json.loads((root / "execution_plan.json").read_text())["expected_reports"])
+                        self.assertIn("EDA_EXECUTED=YES", (root / "execute.status").read_text())
+        self.assertEqual(dispatch.call_count, 8)
+
+    def test_invalid_execute_requests_are_rejected_before_dispatch(self):
+        invalid = [
+            self.cli_arguments("P0", 20, "bad-p0", "--execute"),
+            self.cli_arguments("P6", 12, "bad-target", "--execute"),
+            self.cli_arguments("P6", 20, "../escape", "--execute"),
+        ]
+        with patch.object(RUNNER.subprocess, "run") as dispatch:
+            for arguments in invalid:
+                with self.assertRaises(RUNNER.ValidationError):
+                    RUNNER.main(arguments)
+        dispatch.assert_not_called()
 
     def make_reports(self, root: Path, malformed=False, missing=False):
         reports = root / "reports"
