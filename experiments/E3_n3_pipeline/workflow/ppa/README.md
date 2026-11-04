@@ -1,11 +1,11 @@
 # E3 P6/P7 current-environment preparation, historical-evidence parser, and comparator
 
 The V1 parser/comparator parses a bounded, delivery-local P6/P7 PPA oracle and
-compares it to a future parsed current-run table; it invokes no DC, Verilator,
-Make, compiler, simulator, or historical script. The separately documented
-runner below dispatches guarded current-environment DC execution. Phase 28
-completed the bounded P6/P7 current-environment scope; it did not establish
-historical equivalence.
+compares it to a parsed current-run table; it invokes no DC, Verilator, Make,
+compiler, simulator, or historical script. The separately documented runner
+below dispatches guarded current-environment DC execution. Phase 28 completed
+the bounded P6/P7 current-environment scope; it did not establish historical
+equivalence.
 
 ## Contract and retained-input boundary
 
@@ -147,7 +147,7 @@ python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_oracle.py compare \
 ```
 
 The repository-local [P6/P7 entrypoint registry](ENTRYPOINTS.md) indexes the
-exact dry-run, intentionally-rejected execution, adapter, and comparison
+exact dry-run, controlled execution, adapter, and comparison
 command locations.
 
 ## Parse retained historical evidence
@@ -168,8 +168,9 @@ field identity.
 
 ## Compare a future current-run table
 
-The future runner adapter above produces the compatible
-`current_result_table.json`; this phase has no production current table.
+The adapter produces the compatible `current_result_table.json`; Phase 33
+retained fresh re-comparison tables below its external review root without
+altering Phase 28 outputs.
 
 ```bash
 python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_oracle.py compare \
@@ -185,6 +186,15 @@ remain unit-blocked. Possible conclusion statuses are
 `EXACT_MATCH`, `EXACT_MISMATCH`, `UNIT_MISMATCH`, `TOLERANCE_REQUIRED`,
 `ENVIRONMENT_UNRESOLVED`, and `NOT_COMPARED`. Parser success, value equality,
 raw-report provenance, and historical-equivalent reproduction remain separate.
+
+## Handoff reference boundary
+
+The commands in this README and [the entrypoint registry](ENTRYPOINTS.md) are
+the authoritative delivery-local P6/P7 interface. The retained
+`docs/reference/canonical_DC_prompt.md` is historical reference material only;
+its legacy paths and canonical scripts do not override the fixed wrapper,
+candidate-library SHA-256, or runtime-output-root guards described here. See
+`docs/EDA_DC_REFERENCE.md` and the Phase 34 closure record.
 
 ## Focused tests
 

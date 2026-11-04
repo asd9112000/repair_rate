@@ -86,3 +86,11 @@ See `validation/PHASE23POINT2_CURRENT_ENV_FUNCTIONAL_EXECUTION_MDIR_RETRY.md`.
 P0/P5 comparison remains `NOT_COMPARED`. The separate P6/P7 PPA parser and
 comparator interface is documented in `../ppa/README.md`; it does not run
 synthesis or provide a current PPA result in this workflow.
+
+## Handoff reference boundary
+
+The delivery-local commands in this document are the authoritative E3
+functional interface. `docs/reference/canonical_DC_prompt.md` is retained only
+as historical DC reference material; it may contain legacy paths and must not
+replace this runner's repository-relative guards or runtime-root contract. See
+`docs/EDA_DC_REFERENCE.md` and the Phase 34 closure record.

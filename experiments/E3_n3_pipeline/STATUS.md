@@ -27,6 +27,10 @@
   so historical-equivalent PPA remains unproven.
 - P0/P5 execution comparison: `NOT_COMPARED`.
 - Future execution requires validation of the documented generated-header contract, a qualified current tool/library environment, external runtime-root contract, parser, and approved comparison contract.
+- Phase 34 closure/handoff: delivery-local entrypoints are authoritative; the
+  retained canonical DC prompt is historical reference only. See
+  `validation/PHASE34_CURRENT_ENVIRONMENT_CLOSURE_AND_HANDOFF.md` and
+  `../../docs/EDA_DC_REFERENCE.md`.
 
 This current-environment functional PASS is not a claim of historical-equivalent
 reproduction, PPA validation, timing, area, synthesis, or raw-report comparison.

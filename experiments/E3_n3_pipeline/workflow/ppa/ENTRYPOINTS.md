@@ -13,3 +13,8 @@ be a fresh direct child of `/home/asd9112000/DATE2026_HANDOFF_RUNS/E3/`.
 The candidate `slow.db` is not a delivery artifact. Its required SHA-256,
 the fixed wrapper, report contract, output-root guard, and historical-equivalence
 boundary are specified in the linked workflow README.
+
+The delivery-local rows above are authoritative. The retained
+`docs/reference/canonical_DC_prompt.md` is historical reference material only;
+its legacy commands do not authorize or replace an E3 execution entrypoint.
+See `docs/EDA_DC_REFERENCE.md` and the Phase 34 closure record.

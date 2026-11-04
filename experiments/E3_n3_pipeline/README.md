@@ -4,7 +4,11 @@
 
 `PRIMARY_HISTORICAL_RESULT_WITH_RECONSTRUCTED_EXECUTION_INPUTS`
 
-E3 retains versioned P0/P5/P6/P7 N3 pipeline-depth source snapshots, the hash-verified historical fixed-mask input, and bounded P6/P7 historical timing evidence. This import preserves evidence; it does not execute, reproduce, or validate E3.
+E3 retains versioned P0/P5/P6/P7 N3 pipeline-depth source snapshots, the
+hash-verified historical fixed-mask input, and bounded P6/P7 historical timing
+evidence. Delivery also records bounded current-environment functional and
+P6/P7 synthesis execution; neither record establishes historical-equivalent
+reproduction or PPA.
 
 ## Retained source and evidence boundary
 
@@ -49,5 +53,10 @@ current-environment synthesis runner; Phase 28 recorded P6/P7 DC execution and
 field-level comparison without a numerical or historical-equivalent PPA claim; see [the P6/P7 workflow](workflow/ppa/README.md),
 [Phase 24 validation](validation/PHASE24_P6_P7_ORACLE_PARSER_COMPARATOR.md), and
 [Phase 28 validation](validation/PHASE28_P6_P7_CURRENT_ENVIRONMENT_SYNTHESIS.md).
+
+The delivery-local execution interfaces are authoritative. The retained
+[canonical DC reference](../../docs/reference/canonical_DC_prompt.md) is
+historical reference material only; see [the DC-reference guide](../../docs/EDA_DC_REFERENCE.md)
+and [the Phase 34 closure record](validation/PHASE34_CURRENT_ENVIRONMENT_CLOSURE_AND_HANDOFF.md).
 
 See [status](STATUS.md), [import inventory](metadata/IMPORT_INVENTORY.csv), and [provenance](metadata/PROVENANCE.md).
