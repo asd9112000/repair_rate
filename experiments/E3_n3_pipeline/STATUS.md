@@ -9,12 +9,15 @@
 - P6/P7 synthesis entry point: `CONTROLLED_EXECUTION_ENABLED`; it supports
   only P6/P7 at 10/15/20/25 ns, rehashes the reviewed closure/Tcl/candidate
   library, requires a fresh approved external runtime root, and dispatches
-  only the fixed shell-free wrapper argv after all guards pass. Phase 27 did
-  not invoke DC. See `workflow/ppa/README.md` and
-  `validation/PHASE27_P6_P7_CONTROLLED_SYNTHESIS_ENABLEMENT.md`.
+  only the fixed shell-free wrapper argv after all guards pass. Phase 28
+  completed all eight points; see `workflow/ppa/README.md` and
+  `validation/PHASE28_P6_P7_CURRENT_ENVIRONMENT_SYNTHESIS.md`.
 - P6/P7 comparison entry point: `PARSER_COMPARATOR_INTERFACE_READY`; the
   runner-defined report adapter is ready, but no current PPA result table
   exists. See `workflow/ppa/README.md`.
+- P6/P7 current-environment PPA comparison: no numerical PASS; all outcomes
+  remain environment/unit gated or excluded, and historical-equivalent PPA is
+  `UNRESOLVED`.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
 - P6/P7 parser/comparison contract: V1 delivery-local hash-verified interface
   implemented; raw-report provenance remains unresolved and current PPA

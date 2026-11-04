@@ -3,8 +3,9 @@
 The V1 parser/comparator parses a bounded, delivery-local P6/P7 PPA oracle and
 compares it to a future parsed current-run table; it invokes no DC, Verilator,
 Make, compiler, simulator, or historical script. The separately documented
-runner below can dispatch guarded current-environment DC execution, but this
-Phase 27 enablement does not invoke it.
+runner below dispatches guarded current-environment DC execution. Phase 28
+completed the bounded P6/P7 current-environment scope; it did not establish
+historical equivalence.
 
 ## Contract and retained-input boundary
 
@@ -83,14 +84,13 @@ subprocess. The runtime Tcl emits only the parser contract reports
 `reports/qos.rpt`, `reports/timing.rpt`, and `reports/constraints.rpt`; it
 does not write a netlist, DDC, or SDC.
 
-Phase 27 enables this guarded execution path but does **not** invoke it. A
-future execution remains current-environment-only: it does not establish
+Phase 28 completed the eight P6/P7 × 10/15/20/25 ns guarded runs. They remain
+current-environment-only and do not establish
 historical raw-report provenance, historical tool/library identity, or
 historical-equivalent PPA.
 
-Neither the Phase 27 enablement nor its dry-run validates a DC environment,
-reproduces historical PPA, resolves the historical tool/library identity, or
-permits a numerical historical-equivalence claim.
+The recorded current-environment run does not reproduce historical PPA, resolve
+historical tool/library identity, or permit a numerical historical-equivalence claim.
 
 ## Future case-local report adapter
 
