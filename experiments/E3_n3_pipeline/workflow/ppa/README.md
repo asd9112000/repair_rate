@@ -21,13 +21,16 @@ The versioned contract is `e3_p6_p7_oracle_contract.json`.
 - Raw QoR values are preserved as parsed evidence but marked `NOT_COMPARED`:
   their report provenance and environment identity do not support a numerical
   PPA conclusion. No unit is assigned where a raw report did not state one.
-- Tracked timing-summary fields define 8 `EXACT` fields and 7
-  `TOLERANCE_REQUIRED` fields. A missing compatible environment identity
-  produces `ENVIRONMENT_UNRESOLVED`; V1 never invents a tolerance.
+- Tracked timing-summary fields define 11 `EXACT` fields and 4
+  `TOLERANCE_REQUIRED` fields. Phase 32 directly established `Time_unit =
+  1.0e-09 Second(ns)` and the exact QoR-section bindings for `wns_ns`,
+  `tns_ns`, and `critical_delay_ns`; only those three timing fields use strict
+  exact comparison. A missing compatible environment identity still produces
+  `ENVIRONMENT_UNRESOLVED`; V1 never invents a tolerance.
 
-P6/P7 current-environment synthesis has not been run. A test-only fixture is
-kept under `testdata/` solely to exercise the CLI; it is not a current PPA
-result and must not be used as one.
+Phase 28 ran the bounded current-environment P6/P7 synthesis scope. A
+test-only fixture remains under `testdata/` solely to exercise the CLI; it is
+not a current PPA result and must not be used as one.
 
 ## Current-environment synthesis preparation
 
@@ -92,7 +95,7 @@ historical-equivalent PPA.
 The recorded current-environment run does not reproduce historical PPA, resolve
 historical tool/library identity, or permit a numerical historical-equivalence claim.
 
-## Future case-local report adapter
+## Case-local report adapter and preserved-report re-comparison
 
 After a separately authorized current-environment run creates all three
 runner-defined reports, use the adapter to make the Phase 24 current-result
@@ -109,6 +112,39 @@ python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_current_adapter.py \
 The adapter writes `current_result_table.json` in that same external root.
 All 15 Phase 24 contract fields retain `environment_identity=UNRESOLVED`
 unless separately supported by compatible environment evidence.
+
+To re-parse retained reports without changing their Phase 28 runtime root,
+provide its direct-child root as `--source-report-root` and use a fresh
+case-named child below one fresh external review root. This is an adapter-only
+operation; it does not dispatch DC or alter the three source reports.
+
+```bash
+python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_current_adapter.py \
+  --case P6 --timing-target-ns 20 \
+  --source-report-root /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_current_env_synthesis_P6_20ns \
+  --output-root /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/P6_20ns
+```
+
+The timing fields `wns_ns`, `tns_ns`, and `critical_delay_ns` receive `ns`
+only when their exact Phase-32-evidenced QoR section parses. `cell_area_um2`,
+`comb_area_um2`, `seq_area_um2`, `ge`, and `total_cells` remain unresolved;
+the adapter does not infer units from historical evidence.
+
+Phase 33 used this command for all eight retained Phase 28 roots and wrote
+fresh tables under
+`/home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/`.
+It then ran the parser and comparator as follows (replace `P6_20ns` with the
+matching case/period directory):
+
+```bash
+python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_oracle.py parse \
+  --inventory experiments/E3_n3_pipeline/metadata/IMPORT_INVENTORY.csv \
+  --output /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/p6_p7_oracle.json
+python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_oracle.py compare \
+  --historical-oracle /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/p6_p7_oracle.json \
+  --current-results /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/P6_20ns/current_result_table.json \
+  --output /home/asd9112000/DATE2026_HANDOFF_RUNS/E3/p6_p7_timing_unit_recompare/P6_20ns/p6_p7_comparison.json
+```
 
 The repository-local [P6/P7 entrypoint registry](ENTRYPOINTS.md) indexes the
 exact dry-run, intentionally-rejected execution, adapter, and comparison
@@ -143,7 +179,9 @@ python3 experiments/E3_n3_pipeline/workflow/ppa/e3_p6_p7_oracle.py compare \
 ```
 
 Records match only by snapshot plus explicit field identity. Numeric comparison
-requires identical explicit units. Possible conclusion statuses are
+requires identical explicit units. The three directly evidenced timing fields
+are exact-comparison eligible, while unresolved area, GE, and count fields
+remain unit-blocked. Possible conclusion statuses are
 `EXACT_MATCH`, `EXACT_MISMATCH`, `UNIT_MISMATCH`, `TOLERANCE_REQUIRED`,
 `ENVIRONMENT_UNRESOLVED`, and `NOT_COMPARED`. Parser success, value equality,
 raw-report provenance, and historical-equivalent reproduction remain separate.

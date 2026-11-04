@@ -145,6 +145,12 @@ class E3P6P7DCRunnerTests(unittest.TestCase):
         table = ADAPTER.build_current_table("P6", 20, str(root))
         self.assertEqual(len(table["records"]), 15)
         self.assertTrue(all(record["environment_identity"] == "UNRESOLVED" for record in table["records"]))
+        by_name = {record["field_name"]: record for record in table["records"]}
+        for field_name in ("wns_ns", "tns_ns", "critical_delay_ns"):
+            self.assertEqual(by_name[field_name]["unit"], "ns")
+            self.assertEqual(by_name[field_name]["parse_status"], "PARSED")
+        for field_name in ("cell_area_um2", "comb_area_um2", "seq_area_um2", "ge", "total_cells"):
+            self.assertIsNone(by_name[field_name]["unit"])
         output = ADAPTER.write_table(root, table)
         self.assertTrue(output.is_file())
         current = next(record for record in table["records"] if record["field_name"] == "comb_cells")
@@ -157,6 +163,39 @@ class E3P6P7DCRunnerTests(unittest.TestCase):
             self.make_reports(invalid, **kwargs)
             with self.subTest(label=label), self.assertRaises(RUNNER.ValidationError):
                 ADAPTER.build_current_table("P7", 20, str(invalid))
+
+    def test_timing_units_require_exact_evidenced_qor_sections(self):
+        cases = {
+            "missing": ("Design WNS:", "Design Window:", ("wns_ns", "tns_ns")),
+            "malformed": ("Critical Path Length:", "Critical Path Length: unknown #", ("critical_delay_ns",)),
+            "different": ("Critical Path Length:", "Critical Path Length alternative:", ("critical_delay_ns",)),
+        }
+        for name, (old, new, blocked) in cases.items():
+            root = self.runtime / ("qor-" + name)
+            self.make_reports(root)
+            qos = root / "reports" / "qos.rpt"
+            qos.write_text(qos.read_text().replace(old, new))
+            table = ADAPTER.build_current_table("P6", 20, str(root))
+            by_name = {record["field_name"]: record for record in table["records"]}
+            for field_name in blocked:
+                with self.subTest(case=name, field_name=field_name):
+                    self.assertIsNone(by_name[field_name]["unit"])
+                    self.assertEqual(by_name[field_name]["parse_status"], "CURRENT_VALUE_UNAVAILABLE")
+
+    def test_recomparison_output_is_separate_and_contained(self):
+        source = self.runtime / "source"
+        self.make_reports(source)
+        review = self.runtime / "p6_p7_timing_unit_recompare"
+        review.mkdir()
+        destination = review / "P6_20ns"
+        self.assertEqual(ADAPTER.main(["--case", "P6", "--timing-target-ns", "20",
+                                       "--source-report-root", str(source),
+                                       "--output-root", str(destination)]), 0)
+        self.assertTrue((destination / "current_result_table.json").is_file())
+        self.assertFalse((source / "current_result_table.json").exists())
+        with self.assertRaises(RUNNER.ValidationError):
+            ADAPTER.validate_recomparison_output_root("P6", 20, source,
+                                                       str(self.runtime / "escape" / "P6_20ns"))
 
 
 if __name__ == "__main__":

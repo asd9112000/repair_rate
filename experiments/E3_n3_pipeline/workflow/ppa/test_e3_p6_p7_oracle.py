@@ -80,6 +80,17 @@ class E3P6P7OracleTests(unittest.TestCase):
         self.assertEqual(exact["outcomes"][0]["status"], "EXACT_MATCH")
         self.assertEqual(mismatch["outcomes"][0]["status"], "EXACT_MISMATCH")
 
+    def test_timing_exact_match_and_mismatch_need_no_tolerance(self):
+        historical = {"records": [record("EXACT", 1.25, "ns")]}
+        exact = ORACLE.compare_tables(historical, {"records": [record("EXACT", 1.25, "ns")]})
+        mismatch = ORACLE.compare_tables(historical, {"records": [record("EXACT", 1.26, "ns")]})
+        self.assertEqual(exact["outcomes"][0]["status"], "EXACT_MATCH")
+        self.assertEqual(mismatch["outcomes"][0]["status"], "EXACT_MISMATCH")
+        contract = ORACLE.load_contract()
+        for field_name in ("wns_ns", "tns_ns", "critical_delay_ns"):
+            self.assertIn(field_name, contract["exact_fields"])
+            self.assertNotIn(field_name, contract["tolerance_required_fields"])
+
     def test_unit_mismatch_precedes_numeric_comparison(self):
         historical = {"records": [record("EXACT", 3, "count")]}
         compared = ORACLE.compare_tables(historical, {"records": [record("EXACT", 3, "ns")]})

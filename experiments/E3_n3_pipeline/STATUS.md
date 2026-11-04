@@ -12,16 +12,19 @@
   only the fixed shell-free wrapper argv after all guards pass. Phase 28
   completed all eight points; see `workflow/ppa/README.md` and
   `validation/PHASE28_P6_P7_CURRENT_ENVIRONMENT_SYNTHESIS.md`.
-- P6/P7 comparison entry point: `PARSER_COMPARATOR_INTERFACE_READY`; the
-  runner-defined report adapter is ready, but no current PPA result table
-  exists. See `workflow/ppa/README.md`.
+- P6/P7 comparison entry point: `PARSER_COMPARATOR_INTERFACE_READY`; Phase 33
+  binds `wns_ns`, `tns_ns`, and `critical_delay_ns` to directly evidenced
+  `ns` report sections and re-parses the retained Phase 28 reports into a
+  fresh review root. Area, GE, and count fields remain unit/report-binding
+  blocked. See `workflow/ppa/README.md`.
 - P6/P7 current-environment PPA comparison: no numerical PASS; all outcomes
   remain environment/unit gated or excluded, and historical-equivalent PPA is
   `UNRESOLVED`.
 - Retained P5/P6/P7 Tcl flows: `RECONSTRUCTED_REPRODUCTION_INPUT`.
 - P6/P7 parser/comparison contract: V1 delivery-local hash-verified interface
-  implemented; raw-report provenance remains unresolved and current PPA
-  comparison remains not run.
+  implemented; timing exact comparison is eligible only at the unit layer.
+  Raw-report provenance and historical environment identity remain unresolved,
+  so historical-equivalent PPA remains unproven.
 - P0/P5 execution comparison: `NOT_COMPARED`.
 - Future execution requires validation of the documented generated-header contract, a qualified current tool/library environment, external runtime-root contract, parser, and approved comparison contract.
 
