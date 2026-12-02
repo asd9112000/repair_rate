@@ -49,7 +49,7 @@ _VISUALS = {
     "l1x4_r_group": ("#6A5ACD", "v", "--"),
 }
 COMPACT_LEGEND_LABELS = {
-    "local_no_sharing": "LOCAL",
+    "local_no_sharing": "No SHARING",
     "directional_m1_local_first": "Dir. V2 LOCAL-FIRST",
     "directional_m1_early": "Dir. V2 EARLY",
     "directional_m1_global": "Dir. V2 GLOBAL",
@@ -194,7 +194,7 @@ def apply_r3_plot_style() -> None:
         "xtick.labelsize": TICK_LABEL_SIZE + R3_FONT_INCREMENT,
         "ytick.labelsize": TICK_LABEL_SIZE + R3_FONT_INCREMENT,
         "legend.fontsize": LEGEND_SIZE + R3_FONT_INCREMENT,
-        "lines.linewidth": LINE_WIDTH + 1.0,
+        "lines.linewidth": LINE_WIDTH ,
         "lines.markersize": MARKER_SIZE + R3_WEIGHT_LEVEL_INCREMENT,
         "axes.linewidth": AXIS_LINE_WIDTH + 0.4,
         "xtick.major.width": AXIS_LINE_WIDTH + 0.4,

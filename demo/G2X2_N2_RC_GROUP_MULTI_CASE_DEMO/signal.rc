@@ -1,0 +1,98 @@
+Magic 271485
+Revision Verdi_V-2023.12
+
+; Window Layout <x> <y> <width> <height> <signalwidth> <valuewidth>
+viewPort 0 25 2560 962 366 65
+
+; File list:
+; openDirFile [-d delimiter] [-s time_offset] [-rf auto_bus_rule_file] path_name file_name
+openDirFile -d / "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_FSDB/group_demo.fsdb"
+
+openDirFile -d / "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_CAM_UPDATE_DEMO/cam_update_demo.fsdb"
+
+openDirFile -d / "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_MULTI_CASE_DEMO/multi_case_demo.fsdb"
+
+; file time scale:
+; fileTimeScale ### s|ms|us|ns|ps
+
+; active file:
+activeDirFile "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_MULTI_CASE_DEMO/multi_case_demo.fsdb"
+
+; signal spacing:
+signalSpacing 5
+
+; windowTimeUnit is used for zoom, cursor & marker
+windowTimeUnit 1ns
+
+; waveform viewport range
+zoom 0.000000 7393.200000 1n
+cursor 80.000000
+marker 0.000000
+
+; user define markers
+; userMarker time_pos marker_name color linestyle
+; visible top row signal index
+top 0
+; marker line index
+markerPos 6
+
+; event list
+; addEvent event_name event_expression
+; curEvent event_name
+
+
+
+COMPLEX_EVENT_BEGIN
+
+
+COMPLEX_EVENT_END
+
+
+
+; toolbar current search type
+; curSTATUS search_type
+curSTATUS ByChange
+
+
+addGroup "overview"
+activeDirFile "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_MULTI_CASE_DEMO/multi_case_demo.fsdb"
+addSignal -h 15 /tb_multi_case_demo/dut/rst_ni
+addSignal -h 15 -holdScope clk_i
+addSignal -h 15 -holdScope test_done_valid_i
+addSignal -h 15 -holdScope group_repairable_o
+addSignal -h 15 -UNSIGNED -HEX -holdScope test_done_sa_i[1:0]
+addSignal -h 15 -holdScope solution_ready_o
+addSignal -h 15 -holdScope state_update_i
+addSignal -h 15 /tb_multi_case_demo/demo_address_valid
+addSignal -h 15 -UNSIGNED -HEX -holdScope demo_fault_row[8:0]
+addSignal -h 15 -UNSIGNED -HEX -holdScope demo_fault_col[12:0]
+addSignal -h 15 -UNSIGNED -HEX /tb_multi_case_demo/dut/final_repair_address_flat_o[259:0]
+addSignal -h 15 -UNSIGNED -HEX -holdScope final_repair_is_row_flat_o[19:0]
+addSubGroup "G3"
+endSubGroup "G3"
+addGroup "G4"
+
+; getSignalForm Scope Hierarchy Status
+; active file of getSignalForm
+activeDirFile "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_MULTI_CASE_DEMO/multi_case_demo.fsdb"
+
+GETSIGNALFORM_SCOPE_HIERARCHY_BEGIN
+getSignalForm close
+
+"/tb_multi_case_demo"
+"/tb_multi_case_demo/dut"
+
+SCOPE_LIST_BEGIN
+"/tb_multi_case_demo"
+"/tb_multi_case_demo/dut"
+"/tb_multi_case_demo/dut/analyzer"
+"/tb_multi_case_demo/dut/core"
+"/tb_multi_case_demo/dut/pivot_address_regs"
+SCOPE_LIST_END
+
+GETSIGNALFORM_SCOPE_HIERARCHY_END
+
+
+activeDirFile "" "/home/asd9112000/repair_rate_date2026_canonical/demo/G2X2_N2_RC_GROUP_MULTI_CASE_DEMO/multi_case_demo.fsdb"
+
+

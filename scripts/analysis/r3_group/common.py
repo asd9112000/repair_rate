@@ -60,6 +60,23 @@ SIXCASE_STATIC_POLICIES = ("local_no_sharing",) + SIXCASE_STATIC_CASE_POLICIES
 LEGACY_POLICIES = tuple(policy for policy in POLICIES if policy not in set(SIXCASE_STATIC_POLICIES))
 POLICY_SETS = {"legacy": LEGACY_POLICIES, "sixcase_static": SIXCASE_STATIC_POLICIES}
 
+# Matched six-case differences. ``left_policy - right_policy`` is the
+# normative delta direction for both the CSV and plotted y-axis. These remain
+# group-level descriptive comparisons; no device-wide CAM result is inferred.
+SIXCASE_MATCHED_REPAIR_RATE_PAIRS = (
+    ("pair_RC_R_EARLY", "RESOURCE_TYPE_EFFECT", "g2x2_rc_early", "g2x2_r_early", "G2X2 RC EARLY - G2X2 R EARLY"),
+    ("pair_RC_R_GROUP", "RESOURCE_TYPE_EFFECT", "g2x2_rc_group", "g2x2_r_group", "G2X2 RC GROUP - G2X2 R GROUP"),
+    ("pair_G2X2_L1X4_EARLY", "TOPOLOGY_EFFECT", "g2x2_r_early", "l1x4_r_early", "G2X2 R EARLY - L1X4 R EARLY"),
+    ("pair_G2X2_L1X4_GROUP", "TOPOLOGY_EFFECT", "g2x2_r_group", "l1x4_r_group", "G2X2 R GROUP - L1X4 R GROUP"),
+    ("pair_EARLY_GROUP_G2X2_RC", "COMMITMENT_TIMING_EFFECT", "g2x2_rc_group", "g2x2_rc_early", "G2X2 RC GROUP - G2X2 RC EARLY"),
+    ("pair_EARLY_GROUP_G2X2_R", "COMMITMENT_TIMING_EFFECT", "g2x2_r_group", "g2x2_r_early", "G2X2 R GROUP - G2X2 R EARLY"),
+    ("pair_EARLY_GROUP_L1X4_R", "COMMITMENT_TIMING_EFFECT", "l1x4_r_group", "l1x4_r_early", "L1X4 R GROUP - L1X4 R EARLY"),
+)
+
+# Compact thesis representative set; it deliberately excludes the remaining
+# six-case policies from the transition-boundary summary.
+SIXCASE_REPRESENTATIVE_POLICIES = ("local_no_sharing", "g2x2_r_group", "g2x2_rc_group")
+
 COMPARISONS = (
     ("local_vs_directional_local_first", "local_no_sharing", "directional_m1_local_first", "PAIRED_TOPOLOGY_COMPARISON"),
     ("directional_local_first_vs_early", "directional_m1_local_first", "directional_m1_early", "SAME_V2_UNIVERSE"),

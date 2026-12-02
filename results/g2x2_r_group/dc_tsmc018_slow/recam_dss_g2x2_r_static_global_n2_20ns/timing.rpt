@@ -1,0 +1,2202 @@
+ 
+****************************************
+Report : timing
+        -path full
+        -delay max
+        -input_pins
+        -max_paths 10
+Design : recam_dss_g2x2_r_static_global_top
+Version: W-2024.09-SP2
+Date   : Thu Sep 24 00:26:17 2026
+****************************************
+
+Operating Conditions: slow   Library: slow
+Wire Load Model Mode: top
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[13]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.23       0.23 f
+  core/U13/A (BUFX16)                                     0.00       0.23 f
+  core/U13/Y (BUFX16)                                     0.16       0.39 f
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.39 f
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.39 f
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.20       0.59 f
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.59 f
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.59 f
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.59 f
+  analyzer/U530/A (INVX4)                                 0.00       0.59 f
+  analyzer/U530/Y (INVX4)                                 0.16       0.75 r
+  analyzer/U1776/A (BUFX16)                               0.00       0.75 r
+  analyzer/U1776/Y (BUFX16)                               0.17       0.92 r
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.92 r
+  analyzer/U2728/Y (OAI2BB1X4)                            0.22       1.13 r
+  analyzer/U2510/A (BUFX20)                               0.00       1.13 r
+  analyzer/U2510/Y (BUFX20)                               0.15       1.28 r
+  analyzer/U1775/B (OR2X4)                                0.00       1.28 r
+  analyzer/U1775/Y (OR2X4)                                0.22       1.50 r
+  analyzer/U1850/A (BUFX20)                               0.00       1.50 r
+  analyzer/U1850/Y (BUFX20)                               0.16       1.66 r
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.66 r
+  analyzer/U2389/Y (NOR2BX4)                              0.29       1.96 r
+  analyzer/U2725/B (NAND2X4)                              0.00       1.96 r
+  analyzer/U2725/Y (NAND2X4)                              0.17       2.12 f
+  analyzer/U2081/A (INVX8)                                0.00       2.12 f
+  analyzer/U2081/Y (INVX8)                                0.12       2.24 r
+  analyzer/U2477/B (XOR2X2)                               0.00       2.24 r
+  analyzer/U2477/Y (XOR2X2)                               0.33       2.57 f
+  analyzer/U2230/A (INVX8)                                0.00       2.57 f
+  analyzer/U2230/Y (INVX8)                                0.17       2.74 r
+  analyzer/U1171/A (INVX4)                                0.00       2.74 r
+  analyzer/U1171/Y (INVX4)                                0.12       2.86 f
+  analyzer/U2553/B (AND2X4)                               0.00       2.86 f
+  analyzer/U2553/Y (AND2X4)                               0.21       3.08 f
+  analyzer/U2555/D (OR4X4)                                0.00       3.08 f
+  analyzer/U2555/Y (OR4X4)                                0.47       3.55 f
+  analyzer/U259/B (AND3X4)                                0.00       3.55 f
+  analyzer/U259/Y (AND3X4)                                0.24       3.79 f
+  analyzer/U258/D (NAND4X4)                               0.00       3.79 f
+  analyzer/U258/Y (NAND4X4)                               0.24       4.03 r
+  analyzer/U205/A (INVX8)                                 0.00       4.03 r
+  analyzer/U205/Y (INVX8)                                 0.12       4.15 f
+  analyzer/U2680/A (OR2X4)                                0.00       4.15 f
+  analyzer/U2680/Y (OR2X4)                                0.24       4.39 f
+  analyzer/U576/A (BUFX16)                                0.00       4.39 f
+  analyzer/U576/Y (BUFX16)                                0.16       4.55 f
+  analyzer/U606/B (OR2X2)                                 0.00       4.55 f
+  analyzer/U606/Y (OR2X2)                                 0.33       4.88 f
+  analyzer/U124/C (NAND3BX4)                              0.00       4.88 f
+  analyzer/U124/Y (NAND3BX4)                              0.17       5.05 r
+  analyzer/U123/B (NOR3BX4)                               0.00       5.05 r
+  analyzer/U123/Y (NOR3BX4)                               0.11       5.16 f
+  analyzer/U145/A (NAND3X4)                               0.00       5.16 f
+  analyzer/U145/Y (NAND3X4)                               0.22       5.37 r
+  analyzer/U144/C (NAND3BX4)                              0.00       5.37 r
+  analyzer/U144/Y (NAND3BX4)                              0.16       5.53 f
+  analyzer/U822/A (INVX1)                                 0.00       5.53 f
+  analyzer/U822/Y (INVX1)                                 0.17       5.71 r
+  analyzer/U2837/B (OR2X2)                                0.00       5.71 r
+  analyzer/U2837/Y (OR2X2)                                0.27       5.98 r
+  analyzer/U1008/A (INVX1)                                0.00       5.98 r
+  analyzer/U1008/Y (INVX1)                                0.12       6.10 f
+  analyzer/U308/A (OR2X4)                                 0.00       6.10 f
+  analyzer/U308/Y (OR2X4)                                 0.30       6.40 f
+  analyzer/U307/A (CLKINVX8)                              0.00       6.40 f
+  analyzer/U307/Y (CLKINVX8)                              0.10       6.50 r
+  analyzer/U817/A (OR2X2)                                 0.00       6.50 r
+  analyzer/U817/Y (OR2X2)                                 0.18       6.68 r
+  analyzer/U2618/B (AND4X4)                               0.00       6.68 r
+  analyzer/U2618/Y (AND4X4)                               0.24       6.93 r
+  analyzer/U1879/A (NAND4X4)                              0.00       6.93 r
+  analyzer/U1879/Y (NAND4X4)                              0.10       7.03 f
+  analyzer/U2681/D (OR4X4)                                0.00       7.03 f
+  analyzer/U2681/Y (OR4X4)                                0.48       7.51 f
+  analyzer/U2726/C (NAND3X4)                              0.00       7.51 f
+  analyzer/U2726/Y (NAND3X4)                              0.22       7.73 r
+  analyzer/U1470/A (INVX4)                                0.00       7.73 r
+  analyzer/U1470/Y (INVX4)                                0.09       7.81 f
+  analyzer/U312/D (NAND4X1)                               0.00       7.81 f
+  analyzer/U312/Y (NAND4X1)                               0.26       8.07 r
+  analyzer/U311/A (BUFX8)                                 0.00       8.07 r
+  analyzer/U311/Y (BUFX8)                                 0.20       8.27 r
+  analyzer/U196/A (INVX8)                                 0.00       8.27 r
+  analyzer/U196/Y (INVX8)                                 0.11       8.39 f
+  analyzer/U2897/S0 (MXI2X2)                              0.00       8.39 f
+  analyzer/U2897/Y (MXI2X2)                               0.29       8.68 r
+  analyzer/U2578/A (XOR2X4)                               0.00       8.68 r
+  analyzer/U2578/Y (XOR2X4)                               0.31       8.99 f
+  analyzer/U868/B (OR2X2)                                 0.00       8.99 f
+  analyzer/U868/Y (OR2X2)                                 0.25       9.24 f
+  analyzer/U2671/A2 (OAI31X4)                             0.00       9.24 f
+  analyzer/U2671/Y (OAI31X4)                              0.60       9.84 r
+  analyzer/U2627/B (OR2X4)                                0.00       9.84 r
+  analyzer/U2627/Y (OR2X4)                                0.16      10.00 r
+  analyzer/U2568/A0N (OAI2BB1X4)                          0.00      10.00 r
+  analyzer/U2568/Y (OAI2BB1X4)                            0.31      10.31 r
+  analyzer/U211/A (INVX8)                                 0.00      10.31 r
+  analyzer/U211/Y (INVX8)                                 0.08      10.38 f
+  analyzer/U2721/A (OR2X4)                                0.00      10.38 f
+  analyzer/U2721/Y (OR2X4)                                0.32      10.71 f
+  analyzer/U2667/B (AND2X4)                               0.00      10.71 f
+  analyzer/U2667/Y (AND2X4)                               0.23      10.94 f
+  analyzer/U2665/C (OR4X4)                                0.00      10.94 f
+  analyzer/U2665/Y (OR4X4)                                0.52      11.46 f
+  analyzer/U2458/A (CLKINVX8)                             0.00      11.46 f
+  analyzer/U2458/Y (CLKINVX8)                             0.17      11.63 r
+  analyzer/U917/S0 (MX2X2)                                0.00      11.63 r
+  analyzer/U917/Y (MX2X2)                                 0.36      11.99 r
+  analyzer/U662/B (XOR2X1)                                0.00      11.99 r
+  analyzer/U662/Y (XOR2X1)                                0.37      12.36 r
+  analyzer/U2603/B (AND2X4)                               0.00      12.36 r
+  analyzer/U2603/Y (AND2X4)                               0.19      12.54 r
+  analyzer/U54/A (NAND4X4)                                0.00      12.54 r
+  analyzer/U54/Y (NAND4X4)                                0.10      12.65 f
+  analyzer/U53/D (OR4X4)                                  0.00      12.65 f
+  analyzer/U53/Y (OR4X4)                                  0.49      13.14 f
+  analyzer/U2668/D (NAND4X4)                              0.00      13.14 f
+  analyzer/U2668/Y (NAND4X4)                              0.25      13.39 r
+  analyzer/U2145/A (XOR2X2)                               0.00      13.39 r
+  analyzer/U2145/Y (XOR2X2)                               0.38      13.77 f
+  analyzer/U2147/B0 (OAI221X4)                            0.00      13.77 f
+  analyzer/U2147/Y (OAI221X4)                             0.59      14.37 r
+  analyzer/U2443/A (INVX4)                                0.00      14.37 r
+  analyzer/U2443/Y (INVX4)                                0.05      14.41 f
+  analyzer/U2442/A (OR2X4)                                0.00      14.41 f
+  analyzer/U2442/Y (OR2X4)                                0.23      14.65 f
+  analyzer/U2631/A1N (OAI2BB1X2)                          0.00      14.65 f
+  analyzer/U2631/Y (OAI2BB1X2)                            0.42      15.06 f
+  analyzer/U1822/B (NAND3X2)                              0.00      15.06 f
+  analyzer/U1822/Y (NAND3X2)                              0.29      15.36 r
+  analyzer/U284/A (INVX2)                                 0.00      15.36 r
+  analyzer/U284/Y (INVX2)                                 0.09      15.45 f
+  analyzer/U283/A1 (AOI222X2)                             0.00      15.45 f
+  analyzer/U283/Y (AOI222X2)                              0.28      15.73 r
+  analyzer/U331/D (AND4X2)                                0.00      15.73 r
+  analyzer/U331/Y (AND4X2)                                0.30      16.04 r
+  analyzer/U1442/D (NAND4X1)                              0.00      16.04 r
+  analyzer/U1442/Y (NAND4X1)                              0.32      16.35 f
+  analyzer/U1466/B (NOR2X1)                               0.00      16.35 f
+  analyzer/U1466/Y (NOR2X1)                               0.45      16.80 r
+  analyzer/U374/B (NAND2BX1)                              0.00      16.80 r
+  analyzer/U374/Y (NAND2BX1)                              0.24      17.04 f
+  analyzer/U3482/B (NOR2X4)                               0.00      17.04 f
+  analyzer/U3482/Y (NOR2X4)                               0.14      17.18 r
+  analyzer/U2467/A (AND4X2)                               0.00      17.18 r
+  analyzer/U2467/Y (AND4X2)                               0.27      17.45 r
+  analyzer/U373/A (NAND3X2)                               0.00      17.45 r
+  analyzer/U373/Y (NAND3X2)                               0.19      17.64 f
+  analyzer/U1931/D (NAND4X2)                              0.00      17.64 f
+  analyzer/U1931/Y (NAND4X2)                              0.22      17.86 r
+  analyzer/U2136/B (OR2X4)                                0.00      17.86 r
+  analyzer/U2136/Y (OR2X4)                                0.18      18.04 r
+  analyzer/U1769/A (INVX4)                                0.00      18.04 r
+  analyzer/U1769/Y (INVX4)                                0.05      18.09 f
+  analyzer/U1912/B0 (AOI2BB1X1)                           0.00      18.09 f
+  analyzer/U1912/Y (AOI2BB1X1)                            0.30      18.39 r
+  analyzer/U1777/D (NAND4X2)                              0.00      18.39 r
+  analyzer/U1777/Y (NAND4X2)                              0.17      18.56 f
+  analyzer/pattern_id_o[1] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.56 f
+  core/candidate_pattern_id_i[1] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.56 f
+  core/candidate_store/write_pattern_id_i[1] (dss_v2_group_candidate_store)
+                                                          0.00      18.56 f
+  core/candidate_store/U436/A (AND3X4)                    0.00      18.56 f
+  core/candidate_store/U436/Y (AND3X4)                    0.22      18.78 f
+  core/candidate_store/U281/A (INVX8)                     0.00      18.78 f
+  core/candidate_store/U281/Y (INVX8)                     0.12      18.90 r
+  core/candidate_store/U260/A (INVX8)                     0.00      18.90 r
+  core/candidate_store/U260/Y (INVX8)                     0.08      18.98 f
+  core/candidate_store/U218/A (CLKINVX3)                  0.00      18.98 f
+  core/candidate_store/U218/Y (CLKINVX3)                  0.19      19.17 r
+  core/candidate_store/U292/A0 (OAI222X4)                 0.00      19.17 r
+  core/candidate_store/U292/Y (OAI222X4)                  0.41      19.58 f
+  core/candidate_store/U522/B (OR2X2)                     0.00      19.58 f
+  core/candidate_store/U522/Y (OR2X2)                     0.24      19.83 f
+  core/candidate_store/store_q_reg[13]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[13]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[51]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U57/C0 (OAI222X1)                  0.00      19.33 r
+  core/candidate_store/U57/Y (OAI222X1)                   0.21      19.54 f
+  core/candidate_store/U650/A (OR2X2)                     0.00      19.54 f
+  core/candidate_store/U650/Y (OR2X2)                     0.28      19.83 f
+  core/candidate_store/store_q_reg[51]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[51]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[32]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U588/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U588/Y (OAI222X1)                  0.21      19.54 f
+  core/candidate_store/U590/A (OR2X2)                     0.00      19.54 f
+  core/candidate_store/U590/Y (OR2X2)                     0.28      19.83 f
+  core/candidate_store/store_q_reg[32]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[32]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.00
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[39]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U609/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U609/Y (OAI222X1)                  0.23      19.56 f
+  core/candidate_store/U426/A (OR2X4)                     0.00      19.56 f
+  core/candidate_store/U426/Y (OR2X4)                     0.27      19.83 f
+  core/candidate_store/store_q_reg[39]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[39]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[21]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U548/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U548/Y (OAI222X1)                  0.23      19.56 f
+  core/candidate_store/U455/A (OR2X4)                     0.00      19.56 f
+  core/candidate_store/U455/Y (OR2X4)                     0.27      19.83 f
+  core/candidate_store/store_q_reg[21]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[21]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[29]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.23       0.23 f
+  core/U13/A (BUFX16)                                     0.00       0.23 f
+  core/U13/Y (BUFX16)                                     0.16       0.39 f
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.39 f
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.39 f
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.20       0.59 f
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.59 f
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.59 f
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.59 f
+  analyzer/U530/A (INVX4)                                 0.00       0.59 f
+  analyzer/U530/Y (INVX4)                                 0.16       0.75 r
+  analyzer/U1776/A (BUFX16)                               0.00       0.75 r
+  analyzer/U1776/Y (BUFX16)                               0.17       0.92 r
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.92 r
+  analyzer/U2728/Y (OAI2BB1X4)                            0.22       1.13 r
+  analyzer/U2510/A (BUFX20)                               0.00       1.13 r
+  analyzer/U2510/Y (BUFX20)                               0.15       1.28 r
+  analyzer/U1775/B (OR2X4)                                0.00       1.28 r
+  analyzer/U1775/Y (OR2X4)                                0.22       1.50 r
+  analyzer/U1850/A (BUFX20)                               0.00       1.50 r
+  analyzer/U1850/Y (BUFX20)                               0.16       1.66 r
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.66 r
+  analyzer/U2389/Y (NOR2BX4)                              0.29       1.96 r
+  analyzer/U2725/B (NAND2X4)                              0.00       1.96 r
+  analyzer/U2725/Y (NAND2X4)                              0.17       2.12 f
+  analyzer/U2081/A (INVX8)                                0.00       2.12 f
+  analyzer/U2081/Y (INVX8)                                0.12       2.24 r
+  analyzer/U2477/B (XOR2X2)                               0.00       2.24 r
+  analyzer/U2477/Y (XOR2X2)                               0.33       2.57 f
+  analyzer/U2230/A (INVX8)                                0.00       2.57 f
+  analyzer/U2230/Y (INVX8)                                0.17       2.74 r
+  analyzer/U1171/A (INVX4)                                0.00       2.74 r
+  analyzer/U1171/Y (INVX4)                                0.12       2.86 f
+  analyzer/U2553/B (AND2X4)                               0.00       2.86 f
+  analyzer/U2553/Y (AND2X4)                               0.21       3.08 f
+  analyzer/U2555/D (OR4X4)                                0.00       3.08 f
+  analyzer/U2555/Y (OR4X4)                                0.47       3.55 f
+  analyzer/U259/B (AND3X4)                                0.00       3.55 f
+  analyzer/U259/Y (AND3X4)                                0.24       3.79 f
+  analyzer/U258/D (NAND4X4)                               0.00       3.79 f
+  analyzer/U258/Y (NAND4X4)                               0.24       4.03 r
+  analyzer/U205/A (INVX8)                                 0.00       4.03 r
+  analyzer/U205/Y (INVX8)                                 0.12       4.15 f
+  analyzer/U2680/A (OR2X4)                                0.00       4.15 f
+  analyzer/U2680/Y (OR2X4)                                0.24       4.39 f
+  analyzer/U576/A (BUFX16)                                0.00       4.39 f
+  analyzer/U576/Y (BUFX16)                                0.16       4.55 f
+  analyzer/U606/B (OR2X2)                                 0.00       4.55 f
+  analyzer/U606/Y (OR2X2)                                 0.33       4.88 f
+  analyzer/U124/C (NAND3BX4)                              0.00       4.88 f
+  analyzer/U124/Y (NAND3BX4)                              0.17       5.05 r
+  analyzer/U123/B (NOR3BX4)                               0.00       5.05 r
+  analyzer/U123/Y (NOR3BX4)                               0.11       5.16 f
+  analyzer/U145/A (NAND3X4)                               0.00       5.16 f
+  analyzer/U145/Y (NAND3X4)                               0.22       5.37 r
+  analyzer/U144/C (NAND3BX4)                              0.00       5.37 r
+  analyzer/U144/Y (NAND3BX4)                              0.16       5.53 f
+  analyzer/U822/A (INVX1)                                 0.00       5.53 f
+  analyzer/U822/Y (INVX1)                                 0.17       5.71 r
+  analyzer/U2837/B (OR2X2)                                0.00       5.71 r
+  analyzer/U2837/Y (OR2X2)                                0.27       5.98 r
+  analyzer/U1008/A (INVX1)                                0.00       5.98 r
+  analyzer/U1008/Y (INVX1)                                0.12       6.10 f
+  analyzer/U308/A (OR2X4)                                 0.00       6.10 f
+  analyzer/U308/Y (OR2X4)                                 0.30       6.40 f
+  analyzer/U307/A (CLKINVX8)                              0.00       6.40 f
+  analyzer/U307/Y (CLKINVX8)                              0.10       6.50 r
+  analyzer/U817/A (OR2X2)                                 0.00       6.50 r
+  analyzer/U817/Y (OR2X2)                                 0.18       6.68 r
+  analyzer/U2618/B (AND4X4)                               0.00       6.68 r
+  analyzer/U2618/Y (AND4X4)                               0.24       6.93 r
+  analyzer/U1879/A (NAND4X4)                              0.00       6.93 r
+  analyzer/U1879/Y (NAND4X4)                              0.10       7.03 f
+  analyzer/U2681/D (OR4X4)                                0.00       7.03 f
+  analyzer/U2681/Y (OR4X4)                                0.48       7.51 f
+  analyzer/U2726/C (NAND3X4)                              0.00       7.51 f
+  analyzer/U2726/Y (NAND3X4)                              0.22       7.73 r
+  analyzer/U1470/A (INVX4)                                0.00       7.73 r
+  analyzer/U1470/Y (INVX4)                                0.09       7.81 f
+  analyzer/U312/D (NAND4X1)                               0.00       7.81 f
+  analyzer/U312/Y (NAND4X1)                               0.26       8.07 r
+  analyzer/U311/A (BUFX8)                                 0.00       8.07 r
+  analyzer/U311/Y (BUFX8)                                 0.20       8.27 r
+  analyzer/U196/A (INVX8)                                 0.00       8.27 r
+  analyzer/U196/Y (INVX8)                                 0.11       8.39 f
+  analyzer/U2897/S0 (MXI2X2)                              0.00       8.39 f
+  analyzer/U2897/Y (MXI2X2)                               0.29       8.68 r
+  analyzer/U2578/A (XOR2X4)                               0.00       8.68 r
+  analyzer/U2578/Y (XOR2X4)                               0.31       8.99 f
+  analyzer/U868/B (OR2X2)                                 0.00       8.99 f
+  analyzer/U868/Y (OR2X2)                                 0.25       9.24 f
+  analyzer/U2671/A2 (OAI31X4)                             0.00       9.24 f
+  analyzer/U2671/Y (OAI31X4)                              0.60       9.84 r
+  analyzer/U2627/B (OR2X4)                                0.00       9.84 r
+  analyzer/U2627/Y (OR2X4)                                0.16      10.00 r
+  analyzer/U2568/A0N (OAI2BB1X4)                          0.00      10.00 r
+  analyzer/U2568/Y (OAI2BB1X4)                            0.31      10.31 r
+  analyzer/U211/A (INVX8)                                 0.00      10.31 r
+  analyzer/U211/Y (INVX8)                                 0.08      10.38 f
+  analyzer/U2721/A (OR2X4)                                0.00      10.38 f
+  analyzer/U2721/Y (OR2X4)                                0.32      10.71 f
+  analyzer/U2667/B (AND2X4)                               0.00      10.71 f
+  analyzer/U2667/Y (AND2X4)                               0.23      10.94 f
+  analyzer/U2665/C (OR4X4)                                0.00      10.94 f
+  analyzer/U2665/Y (OR4X4)                                0.52      11.46 f
+  analyzer/U2458/A (CLKINVX8)                             0.00      11.46 f
+  analyzer/U2458/Y (CLKINVX8)                             0.17      11.63 r
+  analyzer/U917/S0 (MX2X2)                                0.00      11.63 r
+  analyzer/U917/Y (MX2X2)                                 0.36      11.99 r
+  analyzer/U662/B (XOR2X1)                                0.00      11.99 r
+  analyzer/U662/Y (XOR2X1)                                0.37      12.36 r
+  analyzer/U2603/B (AND2X4)                               0.00      12.36 r
+  analyzer/U2603/Y (AND2X4)                               0.19      12.54 r
+  analyzer/U54/A (NAND4X4)                                0.00      12.54 r
+  analyzer/U54/Y (NAND4X4)                                0.10      12.65 f
+  analyzer/U53/D (OR4X4)                                  0.00      12.65 f
+  analyzer/U53/Y (OR4X4)                                  0.49      13.14 f
+  analyzer/U2668/D (NAND4X4)                              0.00      13.14 f
+  analyzer/U2668/Y (NAND4X4)                              0.25      13.39 r
+  analyzer/U2145/A (XOR2X2)                               0.00      13.39 r
+  analyzer/U2145/Y (XOR2X2)                               0.38      13.77 f
+  analyzer/U2147/B0 (OAI221X4)                            0.00      13.77 f
+  analyzer/U2147/Y (OAI221X4)                             0.59      14.37 r
+  analyzer/U2443/A (INVX4)                                0.00      14.37 r
+  analyzer/U2443/Y (INVX4)                                0.05      14.41 f
+  analyzer/U2442/A (OR2X4)                                0.00      14.41 f
+  analyzer/U2442/Y (OR2X4)                                0.23      14.65 f
+  analyzer/U2631/A1N (OAI2BB1X2)                          0.00      14.65 f
+  analyzer/U2631/Y (OAI2BB1X2)                            0.42      15.06 f
+  analyzer/U1822/B (NAND3X2)                              0.00      15.06 f
+  analyzer/U1822/Y (NAND3X2)                              0.29      15.36 r
+  analyzer/U284/A (INVX2)                                 0.00      15.36 r
+  analyzer/U284/Y (INVX2)                                 0.09      15.45 f
+  analyzer/U283/A1 (AOI222X2)                             0.00      15.45 f
+  analyzer/U283/Y (AOI222X2)                              0.28      15.73 r
+  analyzer/U331/D (AND4X2)                                0.00      15.73 r
+  analyzer/U331/Y (AND4X2)                                0.30      16.04 r
+  analyzer/U1442/D (NAND4X1)                              0.00      16.04 r
+  analyzer/U1442/Y (NAND4X1)                              0.32      16.35 f
+  analyzer/U1466/B (NOR2X1)                               0.00      16.35 f
+  analyzer/U1466/Y (NOR2X1)                               0.45      16.80 r
+  analyzer/U374/B (NAND2BX1)                              0.00      16.80 r
+  analyzer/U374/Y (NAND2BX1)                              0.24      17.04 f
+  analyzer/U3482/B (NOR2X4)                               0.00      17.04 f
+  analyzer/U3482/Y (NOR2X4)                               0.14      17.18 r
+  analyzer/U2467/A (AND4X2)                               0.00      17.18 r
+  analyzer/U2467/Y (AND4X2)                               0.27      17.45 r
+  analyzer/U373/A (NAND3X2)                               0.00      17.45 r
+  analyzer/U373/Y (NAND3X2)                               0.19      17.64 f
+  analyzer/U1931/D (NAND4X2)                              0.00      17.64 f
+  analyzer/U1931/Y (NAND4X2)                              0.22      17.86 r
+  analyzer/U2136/B (OR2X4)                                0.00      17.86 r
+  analyzer/U2136/Y (OR2X4)                                0.18      18.04 r
+  analyzer/U1769/A (INVX4)                                0.00      18.04 r
+  analyzer/U1769/Y (INVX4)                                0.05      18.09 f
+  analyzer/U1912/B0 (AOI2BB1X1)                           0.00      18.09 f
+  analyzer/U1912/Y (AOI2BB1X1)                            0.30      18.39 r
+  analyzer/U1777/D (NAND4X2)                              0.00      18.39 r
+  analyzer/U1777/Y (NAND4X2)                              0.17      18.56 f
+  analyzer/pattern_id_o[1] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.56 f
+  core/candidate_pattern_id_i[1] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.56 f
+  core/candidate_store/write_pattern_id_i[1] (dss_v2_group_candidate_store)
+                                                          0.00      18.56 f
+  core/candidate_store/U436/A (AND3X4)                    0.00      18.56 f
+  core/candidate_store/U436/Y (AND3X4)                    0.22      18.78 f
+  core/candidate_store/U281/A (INVX8)                     0.00      18.78 f
+  core/candidate_store/U281/Y (INVX8)                     0.12      18.90 r
+  core/candidate_store/U280/A (INVX8)                     0.00      18.90 r
+  core/candidate_store/U280/Y (INVX8)                     0.12      19.02 f
+  core/candidate_store/U54/A (CLKINVX3)                   0.00      19.02 f
+  core/candidate_store/U54/Y (CLKINVX3)                   0.18      19.20 r
+  core/candidate_store/U291/A0 (OAI222X4)                 0.00      19.20 r
+  core/candidate_store/U291/Y (OAI222X4)                  0.41      19.61 f
+  core/candidate_store/U456/B (OR2X4)                     0.00      19.61 f
+  core/candidate_store/U456/Y (OR2X4)                     0.22      19.83 f
+  core/candidate_store/store_q_reg[29]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[29]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[23]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U555/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U555/Y (OAI222X1)                  0.23      19.56 f
+  core/candidate_store/U458/A (OR2X4)                     0.00      19.56 f
+  core/candidate_store/U458/Y (OR2X4)                     0.27      19.83 f
+  core/candidate_store/store_q_reg[23]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[23]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[52]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U652/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U652/Y (OAI222X1)                  0.23      19.56 f
+  core/candidate_store/U9/A (OR2X4)                       0.00      19.56 f
+  core/candidate_store/U9/Y (OR2X4)                       0.27      19.83 f
+  core/candidate_store/store_q_reg[52]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[52]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[44]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.29       0.29 r
+  core/U13/A (BUFX16)                                     0.00       0.29 r
+  core/U13/Y (BUFX16)                                     0.16       0.44 r
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.44 r
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.44 r
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.19       0.63 r
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.63 r
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.63 r
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.63 r
+  analyzer/U530/A (INVX4)                                 0.00       0.63 r
+  analyzer/U530/Y (INVX4)                                 0.11       0.74 f
+  analyzer/U1776/A (BUFX16)                               0.00       0.74 f
+  analyzer/U1776/Y (BUFX16)                               0.17       0.90 f
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.90 f
+  analyzer/U2728/Y (OAI2BB1X4)                            0.21       1.11 f
+  analyzer/U2510/A (BUFX20)                               0.00       1.11 f
+  analyzer/U2510/Y (BUFX20)                               0.16       1.27 f
+  analyzer/U1775/B (OR2X4)                                0.00       1.27 f
+  analyzer/U1775/Y (OR2X4)                                0.29       1.56 f
+  analyzer/U1850/A (BUFX20)                               0.00       1.56 f
+  analyzer/U1850/Y (BUFX20)                               0.17       1.73 f
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.73 f
+  analyzer/U2389/Y (NOR2BX4)                              0.22       1.94 f
+  analyzer/U2725/B (NAND2X4)                              0.00       1.94 f
+  analyzer/U2725/Y (NAND2X4)                              0.21       2.16 r
+  analyzer/U2081/A (INVX8)                                0.00       2.16 r
+  analyzer/U2081/Y (INVX8)                                0.08       2.24 f
+  analyzer/U1933/B0 (OAI2BB1X4)                           0.00       2.24 f
+  analyzer/U1933/Y (OAI2BB1X4)                            0.11       2.34 r
+  analyzer/U2415/A (INVX4)                                0.00       2.34 r
+  analyzer/U2415/Y (INVX4)                                0.06       2.41 f
+  analyzer/U2518/A (OR2X4)                                0.00       2.41 f
+  analyzer/U2518/Y (OR2X4)                                0.21       2.62 f
+  analyzer/U1106/C (NAND3X2)                              0.00       2.62 f
+  analyzer/U1106/Y (NAND3X2)                              0.15       2.77 r
+  analyzer/U2466/A (OR4X4)                                0.00       2.77 r
+  analyzer/U2466/Y (OR4X4)                                0.21       2.98 r
+  analyzer/U2574/A (INVX4)                                0.00       2.98 r
+  analyzer/U2574/Y (INVX4)                                0.05       3.03 f
+  analyzer/U2622/A (OR2X4)                                0.00       3.03 f
+  analyzer/U2622/Y (OR2X4)                                0.27       3.30 f
+  analyzer/U1792/A (INVX8)                                0.00       3.30 f
+  analyzer/U1792/Y (INVX8)                                0.12       3.42 r
+  analyzer/U128/C (NAND3X4)                               0.00       3.42 r
+  analyzer/U128/Y (NAND3X4)                               0.16       3.58 f
+  analyzer/U1935/A (INVX8)                                0.00       3.58 f
+  analyzer/U1935/Y (INVX8)                                0.22       3.80 r
+  analyzer/U160/S0 (MXI2X1)                               0.00       3.80 r
+  analyzer/U160/Y (MXI2X1)                                0.26       4.06 f
+  analyzer/U187/B (OR2X4)                                 0.00       4.06 f
+  analyzer/U187/Y (OR2X4)                                 0.30       4.36 f
+  analyzer/U1094/A (XOR2X2)                               0.00       4.36 f
+  analyzer/U1094/Y (XOR2X2)                               0.39       4.75 r
+  analyzer/U3094/A (CLKINVX3)                             0.00       4.75 r
+  analyzer/U3094/Y (CLKINVX3)                             0.09       4.84 f
+  analyzer/U3095/B (OR2X2)                                0.00       4.84 f
+  analyzer/U3095/Y (OR2X2)                                0.31       5.15 f
+  analyzer/U2438/B (OR2X4)                                0.00       5.15 f
+  analyzer/U2438/Y (OR2X4)                                0.24       5.39 f
+  analyzer/U2549/A0 (OAI211X4)                            0.00       5.39 f
+  analyzer/U2549/Y (OAI211X4)                             0.54       5.93 r
+  analyzer/U41/A (INVX8)                                  0.00       5.93 r
+  analyzer/U41/Y (INVX8)                                  0.08       6.01 f
+  analyzer/U2658/A (OR2X4)                                0.00       6.01 f
+  analyzer/U2658/Y (OR2X4)                                0.31       6.32 f
+  analyzer/U457/A (INVX4)                                 0.00       6.32 f
+  analyzer/U457/Y (INVX4)                                 0.11       6.42 r
+  analyzer/U1894/B0 (OAI211X4)                            0.00       6.42 r
+  analyzer/U1894/Y (OAI211X4)                             0.40       6.83 f
+  analyzer/U1854/B (NAND3XL)                              0.00       6.83 f
+  analyzer/U1854/Y (NAND3XL)                              0.29       7.12 r
+  analyzer/U2535/C (OR4X4)                                0.00       7.12 r
+  analyzer/U2535/Y (OR4X4)                                0.32       7.43 r
+  analyzer/U2482/D (AND4X4)                               0.00       7.43 r
+  analyzer/U2482/Y (AND4X4)                               0.25       7.68 r
+  analyzer/U3210/B0 (OAI31X2)                             0.00       7.68 r
+  analyzer/U3210/Y (OAI31X2)                              0.13       7.80 f
+  analyzer/U1668/A (BUFX8)                                0.00       7.80 f
+  analyzer/U1668/Y (BUFX8)                                0.18       7.98 f
+  analyzer/U2577/A (OR2X4)                                0.00       7.98 f
+  analyzer/U2577/Y (OR2X4)                                0.20       8.18 f
+  analyzer/U969/A1N (OAI2BB1X2)                           0.00       8.18 f
+  analyzer/U969/Y (OAI2BB1X2)                             0.28       8.46 f
+  analyzer/U1908/B (AND2X2)                               0.00       8.46 f
+  analyzer/U1908/Y (AND2X2)                               0.24       8.71 f
+  analyzer/U2599/D (OR4X4)                                0.00       8.71 f
+  analyzer/U2599/Y (OR4X4)                                0.47       9.18 f
+  analyzer/U198/B (NAND2X4)                               0.00       9.18 f
+  analyzer/U198/Y (NAND2X4)                               0.13       9.31 r
+  analyzer/U3249/A (NOR3X4)                               0.00       9.31 r
+  analyzer/U3249/Y (NOR3X4)                               0.10       9.41 f
+  analyzer/U60/A (BUFX12)                                 0.00       9.41 f
+  analyzer/U60/Y (BUFX12)                                 0.17       9.59 f
+  analyzer/U55/B (OR2X1)                                  0.00       9.59 f
+  analyzer/U55/Y (OR2X1)                                  0.35       9.94 f
+  analyzer/U253/A (BUFX8)                                 0.00       9.94 f
+  analyzer/U253/Y (BUFX8)                                 0.21      10.15 f
+  analyzer/U318/B (OR2X4)                                 0.00      10.15 f
+  analyzer/U318/Y (OR2X4)                                 0.28      10.42 f
+  analyzer/U348/A (INVX4)                                 0.00      10.42 f
+  analyzer/U348/Y (INVX4)                                 0.24      10.66 r
+  analyzer/U3311/S0 (MXI2X2)                              0.00      10.66 r
+  analyzer/U3311/Y (MXI2X2)                               0.28      10.94 f
+  analyzer/U2503/A (BUFX8)                                0.00      10.94 f
+  analyzer/U2503/Y (BUFX8)                                0.21      11.15 f
+  analyzer/U3312/A (XOR2X2)                               0.00      11.15 f
+  analyzer/U3312/Y (XOR2X2)                               0.31      11.47 r
+  analyzer/U745/A (NAND3X1)                               0.00      11.47 r
+  analyzer/U745/Y (NAND3X1)                               0.16      11.62 f
+  analyzer/U743/C (OR4X2)                                 0.00      11.62 f
+  analyzer/U743/Y (OR4X2)                                 0.51      12.13 f
+  analyzer/U255/B (OR2X4)                                 0.00      12.13 f
+  analyzer/U255/Y (OR2X4)                                 0.27      12.40 f
+  analyzer/U254/B0 (OAI211X4)                             0.00      12.40 f
+  analyzer/U254/Y (OAI211X4)                              0.35      12.75 r
+  analyzer/U1140/A (INVX4)                                0.00      12.75 r
+  analyzer/U1140/Y (INVX4)                                0.08      12.83 f
+  analyzer/U2502/D (AND4X4)                               0.00      12.83 f
+  analyzer/U2502/Y (AND4X4)                               0.25      13.08 f
+  analyzer/U3382/B0 (OAI211X2)                            0.00      13.08 f
+  analyzer/U3382/Y (OAI211X2)                             0.21      13.29 r
+  analyzer/U2608/A (INVX4)                                0.00      13.29 r
+  analyzer/U2608/Y (INVX4)                                0.09      13.37 f
+  analyzer/U2620/A0 (OAI211X4)                            0.00      13.37 f
+  analyzer/U2620/Y (OAI211X4)                             0.59      13.96 r
+  analyzer/U1795/B (NOR2X4)                               0.00      13.96 r
+  analyzer/U1795/Y (NOR2X4)                               0.14      14.11 f
+  analyzer/U2655/A (OR2X4)                                0.00      14.11 f
+  analyzer/U2655/Y (OR2X4)                                0.26      14.37 f
+  analyzer/U2675/B0 (OAI221X4)                            0.00      14.37 f
+  analyzer/U2675/Y (OAI221X4)                             0.64      15.01 r
+  analyzer/U2674/A (INVX8)                                0.00      15.01 r
+  analyzer/U2674/Y (INVX8)                                0.12      15.14 f
+  analyzer/U2423/A (OR2X4)                                0.00      15.14 f
+  analyzer/U2423/Y (OR2X4)                                0.22      15.35 f
+  analyzer/U2619/A1N (OAI2BB1X4)                          0.00      15.35 f
+  analyzer/U2619/Y (OAI2BB1X4)                            0.19      15.54 f
+  analyzer/U2540/D (NAND4X4)                              0.00      15.54 f
+  analyzer/U2540/Y (NAND4X4)                              0.20      15.74 r
+  analyzer/U2637/B (OR2X4)                                0.00      15.74 r
+  analyzer/U2637/Y (OR2X4)                                0.20      15.94 r
+  analyzer/U571/A (CLKINVX4)                              0.00      15.94 r
+  analyzer/U571/Y (CLKINVX4)                              0.10      16.03 f
+  analyzer/U3632/A0 (AOI32X2)                             0.00      16.03 f
+  analyzer/U3632/Y (AOI32X2)                              0.27      16.30 r
+  analyzer/U2719/D (OR4X4)                                0.00      16.30 r
+  analyzer/U2719/Y (OR4X4)                                0.36      16.67 r
+  analyzer/U2635/C (NAND3X4)                              0.00      16.67 r
+  analyzer/U2635/Y (NAND3X4)                              0.13      16.79 f
+  analyzer/U43/A (BUFX12)                                 0.00      16.79 f
+  analyzer/U43/Y (BUFX12)                                 0.17      16.97 f
+  analyzer/U2642/D (NAND4X4)                              0.00      16.97 f
+  analyzer/U2642/Y (NAND4X4)                              0.23      17.20 r
+  analyzer/U2641/A (INVX8)                                0.00      17.20 r
+  analyzer/U2641/Y (INVX8)                                0.07      17.27 f
+  analyzer/U2723/A (OR2X4)                                0.00      17.27 f
+  analyzer/U2723/Y (OR2X4)                                0.26      17.53 f
+  analyzer/U2651/A (CLKINVX4)                             0.00      17.53 f
+  analyzer/U2651/Y (CLKINVX4)                             0.07      17.60 r
+  analyzer/U2605/A (OR2X4)                                0.00      17.60 r
+  analyzer/U2605/Y (OR2X4)                                0.16      17.76 r
+  analyzer/U1456/A (CLKINVX3)                             0.00      17.76 r
+  analyzer/U1456/Y (CLKINVX3)                             0.08      17.84 f
+  analyzer/U2659/B (OR4X4)                                0.00      17.84 f
+  analyzer/U2659/Y (OR4X4)                                0.39      18.22 f
+  analyzer/solution_valid_o (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.22 f
+  U3/B (AND2X4)                                           0.00      18.22 f
+  U3/Y (AND2X4)                                           0.28      18.51 f
+  core/candidate_valid_i (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.51 f
+  core/candidate_store/write_candidate_valid_i (dss_v2_group_candidate_store)
+                                                          0.00      18.51 f
+  core/candidate_store/U442/C (AND3X4)                    0.00      18.51 f
+  core/candidate_store/U442/Y (AND3X4)                    0.29      18.80 f
+  core/candidate_store/U435/A (INVX20)                    0.00      18.80 f
+  core/candidate_store/U435/Y (INVX20)                    0.26      19.06 r
+  core/candidate_store/U217/A (INVX4)                     0.00      19.06 r
+  core/candidate_store/U217/Y (INVX4)                     0.10      19.17 f
+  core/candidate_store/U25/A (INVX8)                      0.00      19.17 f
+  core/candidate_store/U25/Y (INVX8)                      0.17      19.33 r
+  core/candidate_store/U626/C0 (OAI222X1)                 0.00      19.33 r
+  core/candidate_store/U626/Y (OAI222X1)                  0.23      19.56 f
+  core/candidate_store/U421/A (OR2X4)                     0.00      19.56 f
+  core/candidate_store/U421/Y (OR2X4)                     0.27      19.83 f
+  core/candidate_store/store_q_reg[44]/D (DFFXL)          0.00      19.83 f
+  data arrival time                                                 19.83
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[44]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.83
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+  Startpoint: core/collect_slot_q_reg[0]
+              (rising edge-triggered flip-flop clocked by recam_clk)
+  Endpoint: core/candidate_store/store_q_reg[53]
+            (rising edge-triggered flip-flop clocked by recam_clk)
+  Path Group: recam_clk
+  Path Type: max
+
+  Des/Clust/Port     Wire Load Model       Library
+  ------------------------------------------------
+  recam_dss_g2x2_r_static_global_top
+                     tsmc18_wl10           slow
+
+  Point                                                   Incr       Path
+  --------------------------------------------------------------------------
+  clock recam_clk (rise edge)                             0.00       0.00
+  clock network delay (ideal)                             0.00       0.00
+  core/collect_slot_q_reg[0]/CK (DFFHQX4)                 0.00       0.00 r
+  core/collect_slot_q_reg[0]/Q (DFFHQX4)                  0.23       0.23 f
+  core/U13/A (BUFX16)                                     0.00       0.23 f
+  core/U13/Y (BUFX16)                                     0.16       0.39 f
+  core/collect_slot_decode/canonical_slot_i[0] (dss_v2_group_slot_decode)
+                                                          0.00       0.39 f
+  core/collect_slot_decode/U9/A (AND2X4)                  0.00       0.39 f
+  core/collect_slot_decode/U9/Y (AND2X4)                  0.20       0.59 f
+  core/collect_slot_decode/legacy_config_id_o[2] (dss_v2_group_slot_decode)
+                                                          0.00       0.59 f
+  core/current_config_id_o[2] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00       0.59 f
+  analyzer/config_id_i[2] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00       0.59 f
+  analyzer/U530/A (INVX4)                                 0.00       0.59 f
+  analyzer/U530/Y (INVX4)                                 0.16       0.75 r
+  analyzer/U1776/A (BUFX16)                               0.00       0.75 r
+  analyzer/U1776/Y (BUFX16)                               0.17       0.92 r
+  analyzer/U2728/A0N (OAI2BB1X4)                          0.00       0.92 r
+  analyzer/U2728/Y (OAI2BB1X4)                            0.22       1.13 r
+  analyzer/U2510/A (BUFX20)                               0.00       1.13 r
+  analyzer/U2510/Y (BUFX20)                               0.15       1.28 r
+  analyzer/U1775/B (OR2X4)                                0.00       1.28 r
+  analyzer/U1775/Y (OR2X4)                                0.22       1.50 r
+  analyzer/U1850/A (BUFX20)                               0.00       1.50 r
+  analyzer/U1850/Y (BUFX20)                               0.16       1.66 r
+  analyzer/U2389/AN (NOR2BX4)                             0.00       1.66 r
+  analyzer/U2389/Y (NOR2BX4)                              0.29       1.96 r
+  analyzer/U2725/B (NAND2X4)                              0.00       1.96 r
+  analyzer/U2725/Y (NAND2X4)                              0.17       2.12 f
+  analyzer/U2081/A (INVX8)                                0.00       2.12 f
+  analyzer/U2081/Y (INVX8)                                0.12       2.24 r
+  analyzer/U2477/B (XOR2X2)                               0.00       2.24 r
+  analyzer/U2477/Y (XOR2X2)                               0.33       2.57 f
+  analyzer/U2230/A (INVX8)                                0.00       2.57 f
+  analyzer/U2230/Y (INVX8)                                0.17       2.74 r
+  analyzer/U1171/A (INVX4)                                0.00       2.74 r
+  analyzer/U1171/Y (INVX4)                                0.12       2.86 f
+  analyzer/U2553/B (AND2X4)                               0.00       2.86 f
+  analyzer/U2553/Y (AND2X4)                               0.21       3.08 f
+  analyzer/U2555/D (OR4X4)                                0.00       3.08 f
+  analyzer/U2555/Y (OR4X4)                                0.47       3.55 f
+  analyzer/U259/B (AND3X4)                                0.00       3.55 f
+  analyzer/U259/Y (AND3X4)                                0.24       3.79 f
+  analyzer/U258/D (NAND4X4)                               0.00       3.79 f
+  analyzer/U258/Y (NAND4X4)                               0.24       4.03 r
+  analyzer/U205/A (INVX8)                                 0.00       4.03 r
+  analyzer/U205/Y (INVX8)                                 0.12       4.15 f
+  analyzer/U2680/A (OR2X4)                                0.00       4.15 f
+  analyzer/U2680/Y (OR2X4)                                0.24       4.39 f
+  analyzer/U576/A (BUFX16)                                0.00       4.39 f
+  analyzer/U576/Y (BUFX16)                                0.16       4.55 f
+  analyzer/U606/B (OR2X2)                                 0.00       4.55 f
+  analyzer/U606/Y (OR2X2)                                 0.33       4.88 f
+  analyzer/U124/C (NAND3BX4)                              0.00       4.88 f
+  analyzer/U124/Y (NAND3BX4)                              0.17       5.05 r
+  analyzer/U123/B (NOR3BX4)                               0.00       5.05 r
+  analyzer/U123/Y (NOR3BX4)                               0.11       5.16 f
+  analyzer/U145/A (NAND3X4)                               0.00       5.16 f
+  analyzer/U145/Y (NAND3X4)                               0.22       5.37 r
+  analyzer/U144/C (NAND3BX4)                              0.00       5.37 r
+  analyzer/U144/Y (NAND3BX4)                              0.16       5.53 f
+  analyzer/U822/A (INVX1)                                 0.00       5.53 f
+  analyzer/U822/Y (INVX1)                                 0.17       5.71 r
+  analyzer/U2837/B (OR2X2)                                0.00       5.71 r
+  analyzer/U2837/Y (OR2X2)                                0.27       5.98 r
+  analyzer/U1008/A (INVX1)                                0.00       5.98 r
+  analyzer/U1008/Y (INVX1)                                0.12       6.10 f
+  analyzer/U308/A (OR2X4)                                 0.00       6.10 f
+  analyzer/U308/Y (OR2X4)                                 0.30       6.40 f
+  analyzer/U307/A (CLKINVX8)                              0.00       6.40 f
+  analyzer/U307/Y (CLKINVX8)                              0.10       6.50 r
+  analyzer/U817/A (OR2X2)                                 0.00       6.50 r
+  analyzer/U817/Y (OR2X2)                                 0.18       6.68 r
+  analyzer/U2618/B (AND4X4)                               0.00       6.68 r
+  analyzer/U2618/Y (AND4X4)                               0.24       6.93 r
+  analyzer/U1879/A (NAND4X4)                              0.00       6.93 r
+  analyzer/U1879/Y (NAND4X4)                              0.10       7.03 f
+  analyzer/U2681/D (OR4X4)                                0.00       7.03 f
+  analyzer/U2681/Y (OR4X4)                                0.48       7.51 f
+  analyzer/U2726/C (NAND3X4)                              0.00       7.51 f
+  analyzer/U2726/Y (NAND3X4)                              0.22       7.73 r
+  analyzer/U1470/A (INVX4)                                0.00       7.73 r
+  analyzer/U1470/Y (INVX4)                                0.09       7.81 f
+  analyzer/U312/D (NAND4X1)                               0.00       7.81 f
+  analyzer/U312/Y (NAND4X1)                               0.26       8.07 r
+  analyzer/U311/A (BUFX8)                                 0.00       8.07 r
+  analyzer/U311/Y (BUFX8)                                 0.20       8.27 r
+  analyzer/U196/A (INVX8)                                 0.00       8.27 r
+  analyzer/U196/Y (INVX8)                                 0.11       8.39 f
+  analyzer/U2897/S0 (MXI2X2)                              0.00       8.39 f
+  analyzer/U2897/Y (MXI2X2)                               0.29       8.68 r
+  analyzer/U2578/A (XOR2X4)                               0.00       8.68 r
+  analyzer/U2578/Y (XOR2X4)                               0.31       8.99 f
+  analyzer/U868/B (OR2X2)                                 0.00       8.99 f
+  analyzer/U868/Y (OR2X2)                                 0.25       9.24 f
+  analyzer/U2671/A2 (OAI31X4)                             0.00       9.24 f
+  analyzer/U2671/Y (OAI31X4)                              0.60       9.84 r
+  analyzer/U2627/B (OR2X4)                                0.00       9.84 r
+  analyzer/U2627/Y (OR2X4)                                0.16      10.00 r
+  analyzer/U2568/A0N (OAI2BB1X4)                          0.00      10.00 r
+  analyzer/U2568/Y (OAI2BB1X4)                            0.31      10.31 r
+  analyzer/U211/A (INVX8)                                 0.00      10.31 r
+  analyzer/U211/Y (INVX8)                                 0.08      10.38 f
+  analyzer/U2721/A (OR2X4)                                0.00      10.38 f
+  analyzer/U2721/Y (OR2X4)                                0.32      10.71 f
+  analyzer/U2667/B (AND2X4)                               0.00      10.71 f
+  analyzer/U2667/Y (AND2X4)                               0.23      10.94 f
+  analyzer/U2665/C (OR4X4)                                0.00      10.94 f
+  analyzer/U2665/Y (OR4X4)                                0.52      11.46 f
+  analyzer/U2458/A (CLKINVX8)                             0.00      11.46 f
+  analyzer/U2458/Y (CLKINVX8)                             0.17      11.63 r
+  analyzer/U917/S0 (MX2X2)                                0.00      11.63 r
+  analyzer/U917/Y (MX2X2)                                 0.36      11.99 r
+  analyzer/U662/B (XOR2X1)                                0.00      11.99 r
+  analyzer/U662/Y (XOR2X1)                                0.37      12.36 r
+  analyzer/U2603/B (AND2X4)                               0.00      12.36 r
+  analyzer/U2603/Y (AND2X4)                               0.19      12.54 r
+  analyzer/U54/A (NAND4X4)                                0.00      12.54 r
+  analyzer/U54/Y (NAND4X4)                                0.10      12.65 f
+  analyzer/U53/D (OR4X4)                                  0.00      12.65 f
+  analyzer/U53/Y (OR4X4)                                  0.49      13.14 f
+  analyzer/U2668/D (NAND4X4)                              0.00      13.14 f
+  analyzer/U2668/Y (NAND4X4)                              0.25      13.39 r
+  analyzer/U2145/A (XOR2X2)                               0.00      13.39 r
+  analyzer/U2145/Y (XOR2X2)                               0.38      13.77 f
+  analyzer/U2147/B0 (OAI221X4)                            0.00      13.77 f
+  analyzer/U2147/Y (OAI221X4)                             0.59      14.37 r
+  analyzer/U2443/A (INVX4)                                0.00      14.37 r
+  analyzer/U2443/Y (INVX4)                                0.05      14.41 f
+  analyzer/U2442/A (OR2X4)                                0.00      14.41 f
+  analyzer/U2442/Y (OR2X4)                                0.23      14.65 f
+  analyzer/U2631/A1N (OAI2BB1X2)                          0.00      14.65 f
+  analyzer/U2631/Y (OAI2BB1X2)                            0.42      15.06 f
+  analyzer/U1822/B (NAND3X2)                              0.00      15.06 f
+  analyzer/U1822/Y (NAND3X2)                              0.29      15.36 r
+  analyzer/U284/A (INVX2)                                 0.00      15.36 r
+  analyzer/U284/Y (INVX2)                                 0.09      15.45 f
+  analyzer/U283/A1 (AOI222X2)                             0.00      15.45 f
+  analyzer/U283/Y (AOI222X2)                              0.28      15.73 r
+  analyzer/U331/D (AND4X2)                                0.00      15.73 r
+  analyzer/U331/Y (AND4X2)                                0.30      16.04 r
+  analyzer/U1442/D (NAND4X1)                              0.00      16.04 r
+  analyzer/U1442/Y (NAND4X1)                              0.32      16.35 f
+  analyzer/U1466/B (NOR2X1)                               0.00      16.35 f
+  analyzer/U1466/Y (NOR2X1)                               0.45      16.80 r
+  analyzer/U374/B (NAND2BX1)                              0.00      16.80 r
+  analyzer/U374/Y (NAND2BX1)                              0.24      17.04 f
+  analyzer/U3482/B (NOR2X4)                               0.00      17.04 f
+  analyzer/U3482/Y (NOR2X4)                               0.14      17.18 r
+  analyzer/U2467/A (AND4X2)                               0.00      17.18 r
+  analyzer/U2467/Y (AND4X2)                               0.27      17.45 r
+  analyzer/U373/A (NAND3X2)                               0.00      17.45 r
+  analyzer/U373/Y (NAND3X2)                               0.19      17.64 f
+  analyzer/U1931/D (NAND4X2)                              0.00      17.64 f
+  analyzer/U1931/Y (NAND4X2)                              0.22      17.86 r
+  analyzer/U2136/B (OR2X4)                                0.00      17.86 r
+  analyzer/U2136/Y (OR2X4)                                0.18      18.04 r
+  analyzer/U1769/A (INVX4)                                0.00      18.04 r
+  analyzer/U1769/Y (INVX4)                                0.05      18.09 f
+  analyzer/U1912/B0 (AOI2BB1X1)                           0.00      18.09 f
+  analyzer/U1912/Y (AOI2BB1X1)                            0.30      18.39 r
+  analyzer/U1777/D (NAND4X2)                              0.00      18.39 r
+  analyzer/U1777/Y (NAND4X2)                              0.17      18.56 f
+  analyzer/pattern_id_o[1] (recam_shared_config_analyzer_ROW_ADDR_W9_COL_ADDR_W5_DIFF_ADDR_W9_HYBRID_ENTRIES7)
+                                                          0.00      18.56 f
+  core/candidate_pattern_id_i[1] (recam_dss_g2x2_r_static_global_core)
+                                                          0.00      18.56 f
+  core/candidate_store/write_pattern_id_i[1] (dss_v2_group_candidate_store)
+                                                          0.00      18.56 f
+  core/candidate_store/U436/A (AND3X4)                    0.00      18.56 f
+  core/candidate_store/U436/Y (AND3X4)                    0.22      18.78 f
+  core/candidate_store/U281/A (INVX8)                     0.00      18.78 f
+  core/candidate_store/U281/Y (INVX8)                     0.12      18.90 r
+  core/candidate_store/U415/A (INVX4)                     0.00      18.90 r
+  core/candidate_store/U415/Y (INVX4)                     0.13      19.03 f
+  core/candidate_store/U331/A (INVX8)                     0.00      19.03 f
+  core/candidate_store/U331/Y (INVX8)                     0.17      19.20 r
+  core/candidate_store/U286/A0 (OAI222X4)                 0.00      19.20 r
+  core/candidate_store/U286/Y (OAI222X4)                  0.41      19.60 f
+  core/candidate_store/U465/B (OR2X4)                     0.00      19.60 f
+  core/candidate_store/U465/Y (OR2X4)                     0.22      19.82 f
+  core/candidate_store/store_q_reg[53]/D (DFFXL)          0.00      19.82 f
+  data arrival time                                                 19.82
+
+  clock recam_clk (rise edge)                            20.00      20.00
+  clock network delay (ideal)                             0.00      20.00
+  core/candidate_store/store_q_reg[53]/CK (DFFXL)         0.00      20.00 r
+  library setup time                                     -0.17      19.83
+  data required time                                                19.83
+  --------------------------------------------------------------------------
+  data required time                                                19.83
+  data arrival time                                                -19.82
+  --------------------------------------------------------------------------
+  slack (MET)                                                        0.01
+
+
+1

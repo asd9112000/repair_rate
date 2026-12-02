@@ -1,0 +1,44 @@
+--- /home/asd9112000/repair_rate_date2026_canonical/dss_final/G2X2_N2_RC_GROUP_reg/src/dss_group_pivot_address_regs.sv	2026-09-24 06:09:21.830875429 +0800
++++ dss_group_pivot_address_regs_vcs_copy.sv	2026-11-29 16:51:42.496962816 +0800
+@@ -23,6 +23,8 @@
+     logic [PHYS_COL_ADDR_W-1:0] pivot_col_q [0:3][0:PIVOT_SLOTS-1];
+     integer sa;
+     integer slot;
++    integer comb_sa;
++    integer comb_slot;
+     logic [2:0] selected_config;
+     logic [3:0] selected_pattern_id;
+     logic [4:0] selected_mask;
+@@ -121,22 +123,22 @@
+         final_repair_address_flat_o = '0;
+         final_repair_is_row_flat_o = '0;
+         final_repair_line_valid_flat_o = '0;
+-        for (sa = 0; sa < 4; sa = sa + 1) begin
+-            selected_config = selected_config_flat_i[sa*3 +: 3];
+-            selected_pattern_id = selected_pattern_flat_i[sa*4 +: 4];
++        for (comb_sa = 0; comb_sa < 4; comb_sa = comb_sa + 1) begin
++            selected_config = selected_config_flat_i[comb_sa*3 +: 3];
++            selected_pattern_id = selected_pattern_flat_i[comb_sa*4 +: 4];
+             selected_mask = candidate_mask(selected_config, selected_pattern_id);
+             active_slots = config_slots(selected_config);
+-            for (slot = 0; slot < PIVOT_SLOTS; slot = slot + 1) begin
+-                selected_row = selected_mask[slot];
++            for (comb_slot = 0; comb_slot < PIVOT_SLOTS; comb_slot = comb_slot + 1) begin
++                selected_row = selected_mask[comb_slot];
+                 if (selected_config == 3'd4 || selected_config == 3'd5 || selected_config == 3'd6)
+                     selected_row = !selected_row;
+-                if (group_commit_valid_i[sa] && slot < active_slots) begin
+-                    final_repair_is_row_flat_o[sa*PIVOT_SLOTS + slot] = selected_row;
+-                    final_repair_line_valid_flat_o[sa*PIVOT_SLOTS + slot] = 1'b1;
++                if (group_commit_valid_i[comb_sa] && comb_slot < active_slots) begin
++                    final_repair_is_row_flat_o[comb_sa*PIVOT_SLOTS + comb_slot] = selected_row;
++                    final_repair_line_valid_flat_o[comb_sa*PIVOT_SLOTS + comb_slot] = 1'b1;
+                     if (selected_row)
+-                        final_repair_address_flat_o[(sa*PIVOT_SLOTS + slot)*PHYS_COL_ADDR_W +: PHYS_COL_ADDR_W] = {{(PHYS_COL_ADDR_W-ROW_ADDR_W){1'b0}}, pivot_row_q[sa][slot]};
++                        final_repair_address_flat_o[(comb_sa*PIVOT_SLOTS + comb_slot)*PHYS_COL_ADDR_W +: PHYS_COL_ADDR_W] = {{(PHYS_COL_ADDR_W-ROW_ADDR_W){1'b0}}, pivot_row_q[comb_sa][comb_slot]};
+                     else
+-                        final_repair_address_flat_o[(sa*PIVOT_SLOTS + slot)*PHYS_COL_ADDR_W +: PHYS_COL_ADDR_W] = pivot_col_q[sa][slot];
++                        final_repair_address_flat_o[(comb_sa*PIVOT_SLOTS + comb_slot)*PHYS_COL_ADDR_W +: PHYS_COL_ADDR_W] = pivot_col_q[comb_sa][comb_slot];
+                 end
+             end
+         end

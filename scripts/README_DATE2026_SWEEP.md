@@ -115,6 +115,19 @@ The frozen group-level six-case sidecars can be analyzed and plotted without rer
 ./scripts/run_date2026_group_postprocess.sh --input-root tmp/date2026/6case_1k --policy-set sixcase_static --n-list 2,3,4 --all
 ```
 
+Run the stages separately when needed:
+
+```bash
+./scripts/analysis_date2026_group_sweep.sh --input-root tmp/date2026/6case_1k --policy-set sixcase_static --n-list 2,3,4
+./scripts/plot_date2026_group_sweep.sh --analysis-root results/date2026/repair_rate/group/postprocess --policy-set sixcase_static --n-list 2,3,4 --include-local
+```
+
+The six-case repair-rate plotter reads the separate `n2/`, `n3/`, and `n4/` analysis roots and writes combined plus per-N exports below `sixcase_static/figures/repair_rate/`. Its general views are `all_repair_rate`, `g2x2_rc_repair_rate`, `g2x2_r_repair_rate`, `l1x4_r_repair_rate`, `policy_early_repair_rate`, and `policy_group_repair_rate`; each contains PNG, `pdf/`, and `svg/` exports. All six `repair_rate` views include the LOCAL/NoSharing RECAM baseline. Parallel six-view classifications are also written under `figures/repair_rate_gain/` (gain versus LOCAL; LOCAL itself is omitted because it is identically zero), `figures/fault_imbalance/` (repair rate by corpus imbalance quintile, including LOCAL), and `figures/fault_imbalance_gain/` (pooled percentage-point gain over the matched LOCAL corpus at each quintile).
+
+Matched architectural delta plots are written under `figures/matched_repair_rate_delta/`. They use a common paired corpus and report signed repair-rate differences in percentage points: `pair_RC_R_repair_rate_delta` is G2X2 RC minus G2X2 R, `pair_G2X2_L1X4_repair_rate_delta` is G2X2 R minus L1X4 R, and `pair_EARLY_GROUP_repair_rate_delta` is GROUP minus EARLY. Every view has N=2/3/4 panels and one export per N; the signed data table is `data/matched_repair_rate_deltas.csv`. These remain group-level comparisons and do not certify an EARLY-priority rerun as complete.
+
+`representative_group_repair_rate` limits the repair-rate view to Local, G2X2 R GROUP, and G2X2 RC GROUP. `figures/transition_boundary/f50_vs_n/` then summarizes those same three curves as F50 versus N. F50 is linearly interpolated only between bracketing sampled points; if the sweep never reaches 50%, its plotted value is an explicitly marked lower bound (`F50 >= F_GROUP,max`) in `data/transition_boundary_summary.csv`.
+
 Derived outputs are written outside the input tree under `results/date2026/repair_rate/group/postprocess/sixcase_static/n<N>/`. The wrapper only dispatches the existing R3 analyzers and plotters; it does not alter raw sidecars or mix group results with device-level metrics. Use `--analysis-only` or `--plot-only` for either stage.
 
 ## R3 derived group figures
